@@ -1,0 +1,96 @@
+---
+title: "Counting"
+description: "Counting channels where members count together, one message at a time, in nine different sequences."
+icon: "list-ol"
+---
+
+import { DashboardLink } from "/snippets/dashboard-link.jsx";
+
+A counting channel is a channel where members count together, one message each. The bot checks every number, reacts when it is right, and keeps score: the current run, the best run, and a leaderboard of who counted most. Rules stop one member from counting alone, and a wrong number can either start the count over or just be deleted.
+
+## Variants
+
+Each counting channel follows one sequence.
+
+| Variant | Counts | Example |
+| --- | --- | --- |
+| **Classic** | Up by one from 1 | 1, 2, 3, 4 |
+| **Step** | Up in steps of a size you choose, starting at that size | 5, 10, 15, 20 |
+| **Countdown** | Down from a start you choose to 0, then the next round begins | 100, 99, 98 ... 0 |
+| **Binary** | Up by one, in base 2 | 1, 10, 11, 100 |
+| **Hexadecimal** | Up by one, in base 16. Upper or lower case, `0x` optional | 8, 9, a, b |
+| **Roman numerals** | Up by one, back to I after MMMCMXCIX (3999) | I, II, III, IV |
+| **Primes** | The next prime each time | 2, 3, 5, 7, 11 |
+| **Square numbers** | The next perfect square each time | 1, 4, 9, 16 |
+| **Fibonacci** | The sum of the two numbers before | 1, 1, 2, 3, 5, 8 |
+
+Classic, Step, Countdown, Primes, Squares and Fibonacci are written in ordinary digits, and those are the variants where math expressions and text after the number can be turned on.
+
+## What the bot reads as a number
+
+- **Digits**, such as `42`. A thousands comma is fine: `1,000`.
+- **Keycap emoji.** 6️⃣ counts as 6, and several keycaps in a row form one number, so 1️⃣2️⃣ is 12. They mix with digits too. The 🔟 keycap counts as 10 only when it is the whole message.
+- **Math expressions**, when the channel allows them: `+ - * / % ^`, `×` and `÷`, and brackets, up to 100 characters. `3*2+1` counts as 7. An expression that comes out as a fraction is a wrong number.
+
+Anything else is chat, and the bot leaves it alone unless the channel has **Delete chatter** on.
+
+## Setting one up
+
+Navigate to <DashboardLink to="counting">**Counting**</DashboardLink> in the dashboard, click **Add Channel**, pick the channel and the variant.
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| **Members who counted last can't count again** | 1 | How many of the most recent counters must wait for someone else. 1 means nobody counts twice in a row, 0 turns it off, up to 25 |
+| **Cooldown** | Off | How long each member waits between their own counts, up to a day |
+| **On a wrong number** | Start the count over | Or delete the message and keep the count |
+| **Breaking a rule counts as a mistake** | Off | When on, counting too soon is treated like a wrong number instead of only being deleted |
+| **Delete chatter** | Off | Deletes any message that is not a counting attempt |
+| **Allow text after the number** | Off | `42 nice` counts as 42. Ordinary-digit variants only |
+| **Allow math** | Off | Reads expressions such as `3*2+1`. Ordinary-digit variants only |
+| **React to correct numbers** | On | Adds ✅ to each right number |
+
+Changing the variant, the step, or the countdown start starts that channel's count over, since a number from the old sequence means nothing in the new one. The dashboard warns before it saves.
+
+From the same page you can view each channel's leaderboard, remove a channel, and **Set the count** to put a channel at a chosen number, for example after moving from another bot.
+
+<Note>
+  Free servers get one counting channel. Premium raises that to ten. If a server leaves Premium, the extra channels are paused, not deleted, and pick up where they left off when Premium returns.
+</Note>
+
+## What happens when a rule is broken
+
+**Counting too soon** (twice in a row, or inside the cooldown) deletes the message and posts a short notice that removes itself after a few seconds. The count is not touched, unless **Breaking a rule counts as a mistake** is on.
+
+**A wrong number** either:
+
+- starts the count over: the bot reacts ❌ and posts who broke it, how far the run got, and what the next number was, or
+- is deleted with a short notice, and the count carries on.
+
+A wrong number in a channel that has not started yet only gets a short notice, so nobody can fill the channel with "broke the count" posts.
+
+## The gotcha: words that look like numbers
+
+Some ordinary words are valid numbers in a variant. `bad`, `add` and `face` are hexadecimal; `L`, `X`, `mix` and `XL` are Roman numerals. So that saying "bad" in a hex channel cannot start the count over, the bot only counts a word like that when it is exactly the next number. Otherwise it treats it as chat. The same goes for `+1` or `-1` on their own in a math channel.
+
+If the message holding the current number is deleted or edited to something else, the bot posts what the number was and what comes next, once, so the next person is not tricked into a mistake.
+
+## Commands
+
+The `/counting` command only appears once the server has a counting channel.
+
+| Command | What it does |
+| --- | --- |
+| `/counting stats` | The channel's current run, best run, countdown rounds, and your own correct counts and mistakes |
+| `/counting leaderboard` | The members with the most correct counts |
+| `/counting set` | Put the channel at a number. The next count continues from there |
+
+`/counting stats` and `/counting leaderboard` are open to everyone.
+
+## Required permissions
+
+The bot needs **View Channel**, **Send Messages**, **Read Message History**, **Add Reactions** and **Manage Messages** in each counting channel. The dashboard lists any that are missing.
+
+| Action | Permission key |
+| --- | --- |
+| Viewing counting channels and leaderboards in the dashboard | `counting.view_config` |
+| Adding, editing and removing counting channels, and `/counting set` | `counting.manage_config` |
