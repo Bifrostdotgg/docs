@@ -127,6 +127,21 @@ Servers using their own OpenRouter key can opt out under **Improving recommended
 
 When enabled, Odin analyses images attached to messages in monitored channels. Configure sensitivity thresholds and the action to take when a rule violation is detected in <DashboardLink to="ai/feature-image_moderation">**AI \> Image Moderation**</DashboardLink>.
 
+### Choosing the moderation models
+
+If your server uses its own OpenRouter API key, you can choose which model runs each kind of moderation, separately from the model Odin uses for everything else. Find these settings on the **API Key** card under **AI \> Setup & Context**.
+
+| Setting | Choices |
+| --- | --- |
+| **Text moderation** | **Your preferred model**, **Jev** (TypeSafe's moderation decision model), or **A specific model** from your key |
+| **Image moderation** | **Your preferred model**, or **A specific model**. Only models that can read images are listed. |
+
+Each change saves as soon as you make it. If a specific model you chose stops working, for example because OpenRouter retires it, Odin checks the message with your preferred model instead and keeps moderating. Rate limits and billing problems on your key are not retried, because your preferred model would hit the same limit.
+
+<Note>
+  Servers on Bifröst Managed AI do not see these settings. Their moderation models are chosen for them.
+</Note>
+
 ### Ticket Auto-Reply
 
 When a ticket is opened, Odin reads the opening message against your knowledge base and posts a suggested answer in the thread for staff to review before sending. This reduces the number of tickets staff need to respond to manually and cuts response times for common questions.
@@ -178,6 +193,19 @@ Limiting `/ask` to specific channels, and its cooldowns, is on <DashboardLink to
 <DashboardLink to="ai/usage">**AI \> Usage**</DashboardLink> shows your server's AI token consumption over time - broken down by feature (Q&A, moderation, ticket auto-reply, etc.) and by day. This is useful for understanding which features are consuming the most tokens.
 
 <DashboardLink to="ai/billing">**AI \> Billing**</DashboardLink> shows your current AI credit balance and allows purchasing additional credits. AI features consume credits per token processed; the exact cost depends on which underlying model is configured for your deployment.
+
+Each Odin plan comes with a monthly token budget, and token packs add tokens on top that never expire:
+
+| Plan or pack | Tokens |
+| --- | --- |
+| Odin AI Starter | 5 million a month |
+| Odin AI Pro | 15 million a month |
+| Odin AI Max | 40 million a month |
+| Token Pack S | 2 million, once |
+| Token Pack M | 7 million, once |
+| Token Pack L | 20 million, once |
+
+Prices are on the [Odin AI page](https://heimdall.gg/odin-ai/).
 
 <Note>
   Usage and Billing are only visible if your Heimdall deployment uses token-based AI credits. Self-hosted deployments using a local model or their own API key will not see these sections.

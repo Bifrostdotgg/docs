@@ -41,6 +41,52 @@ Navigate to <DashboardLink to="logging">**Logging**</DashboardLink> in the dashb
 | **Server** | Server name, icon, or setting changes |
 | **Invites** | Invite creation and deletion (which invite a member used to join) |
 
+## Ignoring channels and roles
+
+You can keep busy or private channels, staff, bots and noisy roles out of your logs. Open <DashboardLink to="logging">**Logging**</DashboardLink> and add channels or roles at any of three levels:
+
+| Level | Where in the dashboard | Applies to |
+| --- | --- | --- |
+| Server-wide | The **Ignored Everywhere** card | Every log that can ignore them |
+| Category | The **Ignore** section on a category card | Every event in that category |
+| Single event | The **Ignore** button on an event row | That event only |
+
+The levels add up. A channel ignored server-wide stays ignored in every category, and a category or event can only ignore more, never less.
+
+There are three lists, and each one means something different:
+
+| List | What it does |
+| --- | --- |
+| **Ignored channels** | Events that happen in these channels are not logged. Adding a Discord category covers every channel in it, and a channel covers its threads. |
+| **Ignored members (by role)** | Activity by members who hold any of these roles is not logged. Giving someone one of these roles, or taking it away, is still logged. |
+| **Ignored role changes** | Edits to these roles are not logged, and they are left out of a member's roles added or removed. |
+
+Not every event can use every list. The dashboard only offers the lists that apply:
+
+| Category | Events | Lists that apply |
+| --- | --- | --- |
+| **Messages** | Edits, deletes | Channels, members |
+| **Messages** | Bulk deletes | Channels |
+| **Users** | Profile updates, member leaves | Members |
+| **Users** | Member updates | Members, role changes |
+| **Users** | Member joins | None. A member who just joined holds no roles yet. |
+| **Channels** | All | Channels |
+| **Roles** | All | Role changes |
+| **Voice** | All | Channels, members |
+
+### What is never ignored
+
+Moderation, audit and bot diagnostics logs always record everything, at every level. An ignore list exists to cut noise, and it should never be a way to hide a staff action.
+
+For the same reason, a few events still log even when they would otherwise match an ignore list:
+
+- A kick of an ignored member still appears in the member leaves log.
+- A staff member server-muting or server-deafening an ignored member, or doing it in an ignored voice channel, is still logged.
+
+### Before and after content in ignored channels
+
+Heimdall does not keep a copy of messages sent in a channel that is ignored for both edits and deletes. If you later stop ignoring the channel, edits and deletes of those older messages are logged without their original content, because it was never stored.
+
 ## Log message format
 
 Each log entry shows:
