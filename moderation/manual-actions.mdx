@@ -38,7 +38,7 @@ Bans a member from the server. Works on members who have left the server as well
 |---|---|---|
 | `user` | Yes | The member or user ID to ban |
 | `reason` | Yes | The reason for the ban |
-| `delete_days` | No | How many days of message history to delete (0–7) |
+| `delete_days` | No | How many days of message history to delete (0-7) |
 | `duration` | No | For a temporary ban, how long until the member is automatically unbanned (e.g. `7d`) |
 | `silent` | No | If set, the member is not notified by DM before being banned |
 
@@ -76,16 +76,67 @@ Applies a Discord timeout to a member, preventing them from sending messages or 
 ## Purge
 
 ```
-/purge count <count> [user]
-/purge time <duration> [user]
+/purge count <amount> [user] [filters] [channel | all_channels]
+/purge time <duration> [user] [filters] [channel | all_channels]
 ```
 
-Bulk-deletes messages from the current channel. Two modes are available:
+Bulk-deletes messages. Two modes are available:
 
-- **count** - Delete the most recent `count` messages (up to 100).
-- **time** - Delete all messages sent within the last `duration` (e.g. `1h`).
+- **count** - Delete the most recent `amount` matching messages (1-200).
+- **time** - Delete every matching message sent within the last `duration` (e.g. `30m`, `2h`, `1d`, up to 14 days).
 
-The optional `user` filter limits deletion to messages from a specific member. Discord limits bulk deletion to messages younger than 14 days.
+Discord only lets bots bulk-delete messages younger than 14 days, so older messages are never removed.
+
+### Filters
+
+All filters are optional and combine: a message must match every filter you set.
+
+| Option | Description |
+|---|---|
+| `user` | Only messages from this member (or a user who has left) |
+| `contains` | Only messages whose text matches this pattern (case-insensitive, up to 500 characters). Lookarounds and backreferences are not supported, and a pattern that uses them is refused. |
+| `bots_only` | Only messages from bots |
+| `has_attachments` | Only messages with an attachment |
+| `attachment_type` | Only images, videos or audio |
+| `has_embeds` | Only messages with an embed |
+| `gifs_only` | Only GIF attachments and Tenor or Giphy links |
+| `has_links` | Only messages containing a link |
+
+### Where to purge
+
+| Option | Effect |
+|---|---|
+| *(neither)* | Purges the channel you run the command in. |
+| `channel` | Purges the chosen channel or thread instead. You can only pick a channel you can see. |
+| `all_channels` | Purges the chosen `user`'s messages in every channel and active thread you can see. Requires `user`. |
+
+`channel` and `all_channels` cannot be used together.
+
+### Purging a user across the whole server
+
+`all_channels` is built for cleaning up after a scam or compromised account that posted in several channels at once:
+
+```
+/purge time duration:1h user:@spammer all_channels:True
+```
+
+Heimdall only reads channels that had a message inside the time range, so a short range on a large server finishes quickly. The reply updates while it works, then lists:
+
+- how many messages were deleted, and in which channels;
+- channels Heimdall could not check because it is missing **View Channel**, **Read Message History** or **Manage Messages** there (or **Manage Threads**, for private threads it is not in);
+- channels where Discord returned an error.
+
+Limits per run:
+
+- **time** deletes up to 1,000 messages. If more matched, the reply says so; run the command again to continue.
+- **count** deletes the user's newest `amount` messages across the server, within the last 14 days.
+- Each channel is read up to 2,000 messages back. If a channel had more history in the time range than that, the reply names it; use a shorter `duration` to reach the rest.
+- Archived threads and archived forum posts are not checked.
+- One server-wide purge runs per server at a time.
+
+<Tip>
+If you are banning the account anyway, `/ban` with `delete_days` removes its recent messages server-wide in the same step.
+</Tip>
 
 ## Infraction notification DMs
 
