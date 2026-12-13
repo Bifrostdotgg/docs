@@ -100,8 +100,8 @@ Navigate to <DashboardLink to="minecraft/players">**Minecraft \> Players**</Dash
 
 | Choice | What happens |
 | --- | --- |
-| **Anyone who links their Discord account** | A member who links is whitelisted straight away, without review. |
-| **People I approve** | A member who links waits on the <DashboardLink to="minecraft/players">**Players**</DashboardLink> page until staff decide. |
+| **Anyone who links their Discord account** | A member who links is whitelisted straight away, without review, or at the next release when a schedule is on. |
+| **People I approve** | A member who links waits on the <DashboardLink to="minecraft/players">**Players**</DashboardLink> page until staff decide, then for the next release when a schedule is on. |
 | **Anyone can join, linking is optional** | The whitelist is off. Linking is only for role sync. |
 
 Changing the choice does not remove anyone from the whitelist. Moving away from **Anyone can join** turns the whitelist back on, so players who are not on it are turned away from then on.
@@ -110,6 +110,34 @@ Under the choice, the page shows only the settings that choice uses:
 
 - **Take access away when someone leaves your Discord**, with the message they see when they try to join afterwards. Shown for every choice except **Anyone can join**.
 - **More options** appears only when each network has its own whitelist. It decides what happens when a linked member with no request on that network tries to join it: file a request automatically, or only kick them with a message and leave asking to their account panel in Discord.
+- **Whitelist on a schedule**, for **Anyone who links** and **People I approve**. See below.
+
+#### Whitelisting on a schedule
+
+With **Whitelist on a schedule** on, players are let in at set times instead of straight away. Under **Anyone who links**, everyone who links joins a queue, first come, first served. Under **People I approve**, approving a request puts it in the queue, and requests get in in the order they were approved.
+
+| Setting | What it does |
+| --- | --- |
+| **Repeat** and **Every** | Daily, weekly or monthly, every one or more days, weeks or months. "Weekly, every 2, on Friday" releases every other Friday. |
+| **On days** or **Monthly rule** | Which weekdays, or which day of the month (the 15th, or the first Monday). |
+| **Release at** and **Timezone** | The local time of each release. It holds across daylight saving changes. |
+| **How many get in each time** | **Everyone waiting**, or **A set number** from 1 to 500. Anyone past that number waits for the next release. |
+| **Send each player a DM** | Tells each player they are in, with your server address. |
+| **Post in a channel** | One message per release in the channel you pick, naming who got in. |
+
+The page previews the next three releases. **Release now** runs one release straight away, with the same batch size and messages, and the next scheduled release still happens at its usual time. It needs `minecraft.players.approve_whitelist`, and it is also on each network's request queue.
+
+A player who tries to join before their release is told their place in the queue and when they should get in, for example "You are #4 in the whitelist queue. You will be whitelisted by Fri 18 Dec at 18:00 (Europe/London)." The wording is the **Waiting for a scheduled release** message under <DashboardLink to="minecraft/settings">**Minecraft \> Settings**</DashboardLink>, on the **Messages** tab, with the tokens `{position}`, `{schedule}`, `{release}` and `{batch}`. The DM and the channel post are message templates you can edit under **Settings \> Messages**: **Scheduled whitelist DM** and **Scheduled whitelist post**.
+
+<Note>
+Staff can still let someone in at once. A request that is approved and waiting for a release shows **Whitelist now**, on a network's request queue and on the **Players** page.
+</Note>
+
+The gotcha: the release time is a promise only for the queue as it stands. With a set number per release, a player's estimate gets earlier when staff deny or let in someone ahead of them, and never later. If the bot is offline when a release is due, it runs one release when it comes back and carries on from the next date, rather than one per missed date.
+
+With one shared whitelist, only the first network's schedule runs, the same way only its answer to **Who is allowed** applies.
+
+While Minecraft is paused (**Pause Minecraft** under **Minecraft \> Settings**), scheduled releases wait: a release that falls due is skipped, nobody's place in the queue changes, and the next one runs as usual once the pause is off. Staff can still approve and whitelist players by hand.
 
 Seeing and changing this page needs `minecraft.server.manage_config`. The whitelist is pushed to your servers by the Heimdall plugin, not through RCON.
 
