@@ -30,9 +30,12 @@ Navigate to <DashboardLink to="tickets/categories">**Tickets \> Categories**</Da
 | **Description** | Brief explanation of what this category is for |
 | **Channel** | The parent channel where ticket threads are created |
 | **Staff roles** | Which roles can see and respond to tickets in this category |
+| **Required roles** | Sub-categories only. A member needs at least one of these roles to open a ticket in this category. Leave empty to allow everyone |
 | **Opening form** | Optional questions the member fills in when opening the ticket |
 | **Opening message** | The first message posted by the bot inside the ticket thread |
 | **Auto-close** | Automatically close inactive tickets after a set period |
+
+Required roles are checked against whoever opens the ticket. When staff open a ticket for someone else, from an application review or with `/ticket open`, the staff member needs one of the roles. The member the ticket is for does not.
 
 ### Inactivity reminders
 
