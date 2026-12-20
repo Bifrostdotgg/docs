@@ -242,6 +242,40 @@ One plugin jar runs on all of these:
 | Velocity proxy | 3.4.0 and newer | 17 or newer |
 | BungeeCord or Waterfall proxy | Any | Whatever the proxy build needs (17 for BungeeCord builds from 2025 on, 8 for older ones) |
 
+### Plugin updates
+
+Run **/hd update** in game or in the console to install the newest release. It checks the download against its published checksum, then swaps the new version in live, on Paper, Velocity and BungeeCord alike. Nobody is disconnected; logins wait a few seconds during the swap.
+
+From plugin 3.1.0 the server can also update itself. Automatic updates are off until an admin turns them on with `/hd autoupdate <mode>`:
+
+| Mode | What happens to a new release |
+| --- | --- |
+| `off` | Nothing. Admins are told a release is out, as before. |
+| `restart` | Installed for the next restart. Nothing changes while the server runs. |
+| `empty` | Installed for the next restart, and swapped in live the first time nobody is online. |
+| `live` | Installed and swapped in live straight away. Suits proxies, which are rarely empty. |
+
+`/hd autoupdate` on its own shows the current mode and what it is waiting for. The choice is saved as `updatesAuto` in the plugin's `bootstrap.yml`. Until you pick a mode, `/hd version` and `/hd update` mention the command, and admins are reminded on join about once a week. {/* docs-manifest-ignore -- the plugin's in-game commands, not Heimdall's */}
+
+Automatic updates are stricter than **/hd update**:
+
+- They never install a pre-release, and only take a release that publishes a checksum.
+- They wait 24 hours after a release is published. Bifrost can lift the wait for a security fix.
+- If a live swap fails, the server keeps running the old version, the install for the next restart is undone, admins are told, and that version is never installed automatically again. On Velocity and BungeeCord the plugin keeps the previous jar as `backup/previous.jar` in its folder for this.
+- They only ever undo or swap in an install they made themselves. A version an admin installed with **/hd update** is left alone.
+
+Each server in a network updates on its own schedule, and mixed versions work. Automatic updates run after the plugin's periodic update check, so they need `updatesCheckEnabled: true` in `bootstrap.yml`, which is the default.
+
+### Notices from Bifrost
+
+From plugin 3.1.0 the plugin reads a small signed feed from `https://api.bifrost.gg/plugin/feed` at startup and every six hours. Bifrost uses it to tell server admins about things like a bug in a plugin version and its fix, or an incident on the bot, without waiting for a plugin update. The same feed can pause automatic updates on every server, keep a bad release from being installed automatically, or let a security fix skip the 24 hour wait.
+
+- Admins (`heimdall.admin` in game) see each new notice once, when it arrives or when they next join, and the console logs one line. Players never see any of it.
+- An important notice repeats on join until you run `/hd news dismiss <id>`.
+- `/hd news` lists the notices that are live for your server. {/* docs-manifest-ignore -- the plugin's in-game command, not Heimdall's */}
+
+The feed is text and those few switches only. It cannot run anything, change a setting or download a file, and a feed that is not signed by Bifrost is ignored. The request carries nothing that identifies your server. Set `announcementsEnabled: false` in `bootstrap.yml` to turn it off entirely, which also turns off the update switches.
+
 ## Rules
 
 <DashboardLink to="minecraft/rules">**Minecraft \> Rules**</DashboardLink> is where you define what counts as an offense on your Minecraft server and how repeat offenses escalate. Each rule is an offense type - griefing, chat spam, and so on - with a tier ladder: the first breach might warn, a later one might kick, and a further one might hand off to your ban plugin or to native punishments, depending on your punishment mode under Enforcement.
