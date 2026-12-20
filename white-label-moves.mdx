@@ -1,0 +1,69 @@
+---
+title: "Moving a server to or from White-Label"
+description: "Move a server's Heimdall setup onto your White-Label bot, or back to the main Heimdall bot, without starting again."
+icon: "right-left"
+---
+
+A server's Heimdall setup can move between the main Heimdall bot and your [White-Label](/premium#white-label) bot. Settings, tickets, cases, levels, economy balances and every other record for the server are copied to the other bot, and panels are reposted so their buttons keep working. Nothing has to be set up again.
+
+## Before you start
+
+- **The other bot must already be in the server.** Invite it first. The move window shows an invite link when it is missing.
+- **For a move onto your White-Label bot,** the server must be on that bot's server list, and the bot must be running.
+- **Who can start one:** the White-Label subscription's owner, for any server on its list. They also need Manage Server in that server.
+- One move per server can run at a time, and a server can start at most six moves a day.
+
+## Moving a server
+
+1. Open your profile menu on the dashboard and choose **Whitelabel Bot**.
+2. In the server list, press **Move settings** next to the server.
+3. Choose the direction: **From Heimdall into** your bot, or **From** your bot **back to Heimdall**.
+4. Press **Start move**. The move's progress page opens and updates by itself.
+
+A move takes a few minutes. Heimdall checks both bots first, then pauses in the server while it copies, so neither bot answers commands or buttons there for that time. When the copy is checked, the old bot leaves the server and the new bot takes over.
+
+You can cancel a move while it is copying. The copy on the new bot is undone, and the server keeps the settings it had before.
+
+## What is copied, and what is replaced
+
+Everything Heimdall stores for the server is copied. Whatever the new bot already had for the server is **replaced**, not merged. A copy of what it had is kept for 14 days, then deleted. The old bot's copy is deleted 14 days after it leaves.
+
+Files, AI knowledge and other data kept outside the bot's own database are shared by every Heimdall bot, so they stay where they are and both bots see them.
+
+## Panels and buttons
+
+Discord sends a button press to the bot that posted the message, so buttons on the old bot's messages stop working once it leaves. After the copy, the new bot reposts these and deletes the old messages:
+
+- Ticket panels
+- Panels made in the message builder, such as role buttons and openers
+- Suggestion openers
+- Temp voice channel panels
+- Giveaways and polls that are still running
+
+Open modmail conversations carry over. Members in one get a direct message saying the conversation continues with the new bot.
+
+Some messages cannot be reposted, because their buttons wait on a decision that belongs to the old message. They are listed on the move's report with what to do. Today these are applications and appeals awaiting a decision, starboard entries awaiting approval, reviews awaiting approval, goal progress panels, Minecraft status cards, self-mute panels and customer portal dashboards. Repost them from their feature page once the move is done.
+
+## The report
+
+When the move finishes, its page shows:
+
+- How many panels and messages were reposted, by feature
+- **To do by hand:** channel permissions the new bot could not copy, and anything that could not be reposted
+- **Could not be reposted:** messages that still have the old bot's buttons
+
+If the old bot was offline during the move, it could not leave by itself. The report asks you to remove it from the server, so the two bots do not both answer.
+
+## Bringing settings back after White-Label ends
+
+When a White-Label subscription ends, the bot stops, but its data is kept. If you then invite the main Heimdall bot to a server that bot served, the server's dashboard shows a banner: **Settings from** your bot **were found for this server. Import them?**
+
+Only the server's owner and its administrators see the banner. Importing replaces what the main Heimdall bot has set up in the server since it joined, with the same 14-day copy kept. Press **Not now** to hide the banner; it does not come back for that server once its settings have been brought back.
+
+<Warning>
+  An import replaces everything. If the main Heimdall bot has been running the server for a while, settings, tickets and cases created since then are replaced by the White-Label bot's copy.
+</Warning>
+
+## If a move stops partway
+
+A move that cannot finish safely stops and alerts the Heimdall team. Its page says so, and nothing more changes until they have looked at it. You do not need to open a ticket. If the move stopped before the old bot left, the team can undo the copy, and the server stays as it was before the move.
