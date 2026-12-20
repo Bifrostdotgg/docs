@@ -25,7 +25,8 @@
                   "dashboard",
                   "permissions",
                   "settings",
-                  "premium"
+                  "premium",
+                  "white-label-moves"
                 ]
               },
               {
@@ -153,7 +154,8 @@
                   "es/dashboard",
                   "es/permissions",
                   "es/settings",
-                  "es/premium"
+                  "es/premium",
+                  "white-label-moves"
                 ]
               },
               {
@@ -281,7 +283,8 @@
                   "pt-BR/dashboard",
                   "pt-BR/permissions",
                   "pt-BR/settings",
-                  "pt-BR/premium"
+                  "pt-BR/premium",
+                  "white-label-moves"
                 ]
               },
               {
@@ -409,7 +412,8 @@
                   "fr/dashboard",
                   "fr/permissions",
                   "fr/settings",
-                  "fr/premium"
+                  "fr/premium",
+                  "white-label-moves"
                 ]
               },
               {
@@ -537,7 +541,8 @@
                   "de/dashboard",
                   "de/permissions",
                   "de/settings",
-                  "de/premium"
+                  "de/premium",
+                  "white-label-moves"
                 ]
               },
               {
@@ -665,7 +670,8 @@
                   "ja/dashboard",
                   "ja/permissions",
                   "ja/settings",
-                  "ja/premium"
+                  "ja/premium",
+                  "white-label-moves"
                 ]
               },
               {
