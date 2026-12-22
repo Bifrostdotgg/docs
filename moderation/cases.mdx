@@ -30,7 +30,7 @@ Open <DashboardLink to="cases/list">**Cases \> All cases**</DashboardLink>. Filt
 
 | Command | Does |
 | --- | --- |
-| `/case view` | Show one case by number, with buttons to add a note or evidence and to lift it |
+| `/case view` | Show one case by number, with buttons to add a note, change the reason, lift it or remove it |
 | `/case lookup` | Show every case for a Discord user or a Minecraft player |
 | `/case note` | Add a note to a case |
 | `/case evidence` | Attach a file or a link to a case |
@@ -45,6 +45,24 @@ Staff with `heimdall.admin` can add a note with `/hd case note <number> <text>`.
 ## Lifting a case
 
 The **Unban**, **Unmute** and **Revoke** buttons on a case lift it through the same path as the platform's own command, so they ask for the same permission: `moderation.enforcement.ban` to unban on Discord, `minecraft.punishments.revoke` to revoke on Minecraft. A warning has nothing to lift, so it is pardoned instead and its points stop counting.
+
+## Removing a case
+
+Some cases should never have been there: a warning given to the wrong person, or by a staff member who got it wrong. Lifting or pardoning keeps the case on the record; **Remove case** deletes it. Senior staff with `cases.remove` can do it from:
+
+- the case page on the dashboard,
+- each row of a person's cases page on the dashboard,
+- the buttons under `/case view` in Discord.
+
+It asks for a reason, then deletes the case with its notes and evidence, and the warning, infraction or punishment behind it. Its points and Minecraft offenses stop counting. The moderation log gets one entry saying which case was removed, who removed it and why.
+
+- **It cannot be undone.** To forgive something that did happen, pardon it instead.
+- **A ban or mute still in force has to be lifted first.**
+- **Messages already posted stay.** The original moderation log entry and any DM the member got are not deleted.
+- **LiteBans keeps its own copy.** Removing a case that came from LiteBans removes it from Heimdall, and later imports leave it out, but the entry in LiteBans itself is not touched.
+- **Check the points after removing an automod case.** If the member set off the same rule more than once within two minutes, Heimdall may not be able to tell whose points are whose. It then leaves them rather than delete the wrong ones. Staff can still clear them with **Clear All Infractions** on `/infractions`.
+
+Administrators can always remove cases. Any role that has the whole **Cases** permission category allowed gets this too, so check that before you rely on it being senior staff only.
 
 ## Appeals
 
@@ -88,4 +106,5 @@ Reading is split by platform, because Minecraft staff are often not Discord mode
 | Adding and removing evidence | `cases.manage_evidence` |
 | Changing a case's reason | `cases.edit_reason` |
 | Linking related cases and removing anyone's notes | `cases.manage` |
+| Removing a case for good | `cases.remove` |
 | Managing the public bans page | `cases.manage_bans_page` |
