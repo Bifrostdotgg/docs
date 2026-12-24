@@ -70,6 +70,24 @@ Posts are similar to tags but are intended for longer-form content pinned to spe
 
 A post sends the content to a designated channel rather than the channel where the command is run. Use posts for things like weekly announcements or pinned resources that need to go to a specific place regardless of where the command is triggered.
 
+## Collapsible sections
+
+The components editor, used for tags, posts and templates, has a **Collapsible** block. It holds up to 10 sections that members open and close with a click, which keeps a long message such as a rules post or an FAQ short in the channel.
+
+Each section has:
+
+| Field | Description |
+| --- | --- |
+| **Heading** | Always visible. Up to 100 characters |
+| **Description** | Optional second line under the heading. Up to 100 characters |
+| **Content** | Text, images, files, separators, sections and buttons, shown when the section is open |
+
+A Collapsible sits directly in the message or inside a container. It cannot go inside another Collapsible. Folded content still counts towards Discord's limits of 40 components and 4,000 characters per message.
+
+<Note>
+  Discord added collapsible sections in December 2026. Members on an old version of the Discord app may need to update it to see them, so keep anything every member must read outside the folded part.
+</Note>
+
 ## Templates
 
 Templates are skeleton embeds saved in the dashboard that staff can use as a starting point when creating new tags. They live under <DashboardLink to="settings/messages">**Settings \> Messages**</DashboardLink>, in **Reusable templates**.
