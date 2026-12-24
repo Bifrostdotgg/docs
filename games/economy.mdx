@@ -60,6 +60,16 @@ Administrators can view and adjust individual member balances through the dashbo
 
 The dashboard at <DashboardLink to="games/transactions">**Games \> Transactions**</DashboardLink> shows a log of all economy transactions: daily claims, tips, game wins and losses, and admin adjustments. Each entry shows the member, the amount, the type of transaction, and the timestamp.
 
+## Rank card style
+
+```text
+/economy card style [theme] [accent]
+```
+
+Changes how your own rank card looks. Run it without options to open a form with a theme menu and Discord's colour picker. Leave the colour empty to use the theme's own. Typing the options in the command still works, with `accent` as a hex code such as `#5f3657`.
+
+`/economy card reset` puts the card back to the defaults.
+
 ## Currency customisation
 
 Configure the currency name, emoji, daily claim amount, and starting balance in <DashboardLink to="games/config/economy">**Games \> Configuration \> Economy**</DashboardLink>. Changing the currency name does not affect existing balances.
