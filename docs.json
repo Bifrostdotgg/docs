@@ -108,6 +108,7 @@
                 "group": "Integrations",
                 "pages": [
                   "integrations/minecraft",
+                  "integrations/garrys-mod",
                   "integrations/planetside",
                   "integrations/tebex",
                   "integrations/namelessmc",
@@ -238,6 +239,7 @@
                 "group": "Integraciones",
                 "pages": [
                   "es/integrations/minecraft",
+                  "integrations/garrys-mod",
                   "es/integrations/planetside",
                   "es/integrations/tebex",
                   "es/integrations/namelessmc",
@@ -368,6 +370,7 @@
                 "group": "Integrações",
                 "pages": [
                   "pt-BR/integrations/minecraft",
+                  "integrations/garrys-mod",
                   "pt-BR/integrations/planetside",
                   "pt-BR/integrations/tebex",
                   "pt-BR/integrations/namelessmc",
@@ -498,6 +501,7 @@
                 "group": "Intégrations",
                 "pages": [
                   "fr/integrations/minecraft",
+                  "integrations/garrys-mod",
                   "fr/integrations/planetside",
                   "fr/integrations/tebex",
                   "fr/integrations/namelessmc",
@@ -628,6 +632,7 @@
                 "group": "Integrationen",
                 "pages": [
                   "de/integrations/minecraft",
+                  "integrations/garrys-mod",
                   "de/integrations/planetside",
                   "de/integrations/tebex",
                   "de/integrations/namelessmc",
@@ -758,6 +763,7 @@
                 "group": "連携",
                 "pages": [
                   "ja/integrations/minecraft",
+                  "integrations/garrys-mod",
                   "ja/integrations/planetside",
                   "ja/integrations/tebex",
                   "ja/integrations/namelessmc",

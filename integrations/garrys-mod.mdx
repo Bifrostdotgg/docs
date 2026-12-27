@@ -1,0 +1,194 @@
+---
+title: "Garry's Mod Integration"
+description: "Sharing chat between Discord and a Garry's Mod server, showing who is playing, linking Steam accounts, syncing roles with in-game groups, and showing data from other addons."
+icon: "gamepad"
+---
+
+import { DashboardLink } from "/snippets/dashboard-link.jsx";
+
+The Garry's Mod integration connects your Discord server to one or more Garry's Mod servers through an addon. Chat goes both ways, with each player's Steam name and avatar in Discord. Status cards show the map and who is playing. Members can link their Steam account, so their Discord roles and in-game groups follow each other. Other addons on the server, such as an inventory or an unboxing addon, can share their data with Discord too.
+
+The game server connects out to Heimdall. You do not open a port, and Heimdall never needs your RCON password.
+
+## Dashboard navigation
+
+| Page | What is on it |
+| --- | --- |
+| <DashboardLink to="gmod/servers">**Servers**</DashboardLink> | Your Garry's Mod servers, and adding one |
+| <DashboardLink to="gmod/chat">**Chat Channels**</DashboardLink> | Discord channels that share their chat with the game |
+| <DashboardLink to="gmod/status">**Status & Alerts**</DashboardLink> | Status cards, and messages when a server goes offline |
+| <DashboardLink to="gmod/accounts">**Linked Accounts**</DashboardLink> | Members who have linked their Steam account |
+| <DashboardLink to="gmod/roles">**Role Sync**</DashboardLink> | Discord roles and in-game groups that go together |
+| <DashboardLink to="gmod/events">**Events & Data**</DashboardLink> | What the addons on your servers share with Discord |
+
+## Connecting a server
+
+1. Open <DashboardLink to="gmod/servers">**Garry's Mod \> Servers**</DashboardLink>, add a server and give it a name. You get a setup code.
+2. Download the addon with the link shown there, extract it over the server's `garrysmod` folder, and restart the server.
+3. Run the command from the dashboard in the server's console:
+
+```text
+heimdall setup CODE
+```
+
+The dashboard says when the server is connected. A setup code works once, for a limited time. Run `heimdall status` in the console at any time to see whether the server is connected, and how.
+
+The server keeps its key in `garrysmod/data/heimdall/server.json`. Do not share that file, and leave it out when you copy a server to make a second one. Each server needs a setup code of its own.
+
+You can connect 3 servers and 2 chat channels, or 150 servers and 25 chat channels with [Premium](/premium).
+
+### The two versions of the addon
+
+| | GitHub | Steam Workshop |
+| --- | --- | --- |
+| **Updates** | Installs them itself. Set `heimdall_autoupdate 0` to only be told about them | Come through the Workshop |
+| **Connection** | WebSocket, with the module it needs included | Long polling, or a WebSocket when the GWSockets module is installed |
+
+Both do the same things. Chat arrives a little sooner over a WebSocket. Use only one of them on a server.
+
+<Note>
+An empty Garry's Mod server normally stops running addons, which would make it look offline. The addon sets `sv_hibernate_think 1` to stay connected.
+</Note>
+
+## Chat
+
+Add a channel on <DashboardLink to="gmod/chat">**Garry's Mod \> Chat Channels**</DashboardLink>. Choose the Discord channel, one Garry's Mod server or all of them, and the direction: both ways, game to Discord only, or Discord to game only.
+
+For messages going to Discord, you choose between chat, players joining, players leaving and deaths. Deaths need Premium. For messages going to the game, you can change the format, including its colors.
+
+Some chat stays in the game on purpose:
+
+- Team chat, and lines that start with `!`, `/` or `@`, since those are commands or admin chat.
+- Chat that only some players can read. On DarkRP only out of character chat is shared, and in Trouble in Terrorist Town the dead are left out. To share the rest as well, edit the server on the **Servers** page and turn on **Relay local chat**.
+
+Everyone playing can read what is posted in a channel that sends to the game.
+
+## Status cards and offline alerts
+
+On <DashboardLink to="gmod/status">**Garry's Mod \> Status & Alerts**</DashboardLink>:
+
+- **Post Card** posts a message with the map, gamemode and players, and keeps it up to date. Add an address to the server on the **Servers** page to show how to connect.
+- **Offline Alerts** posts a message when a server has been offline for three minutes, and another when it is back. A map change or a quick restart does not trigger it.
+
+`/gmod status` shows the same in any channel.
+
+## Linking a Steam account
+
+1. The player types `!link` in the game's chat. Only they see the code.
+2. They run `/gmod link` in Discord with that code, within 10 minutes.
+
+One Steam account goes with one Discord account. `/gmod unlink` removes the link, and staff can remove one on <DashboardLink to="gmod/accounts">**Garry's Mod \> Linked Accounts**</DashboardLink>. Linked accounts are also shown to staff when the member opens a ticket or a modmail.
+
+If another addon already uses that chat command, change it with `heimdall_link_command` in the server's console. For example, `heimdall_link_command steam` makes it `!steam`.
+
+## Role sync
+
+<DashboardLink to="gmod/roles">**Garry's Mod \> Role Sync**</DashboardLink> pairs Discord roles with in-game groups, for members who linked their Steam account. It works with ULX, SAM, FAdmin and other admin mods that use CAMI.
+
+| Direction | What it does |
+| --- | --- |
+| **Role gives the group** | Discord decides. The player gets the group while they have the role. |
+| **Group gives the role** | The game decides. The member gets the role while they have the group. |
+| **Both ways** | A change on either side is made on the other. |
+
+The order matters. A Discord member can have many roles, but a player has one group. The first mapping in the list whose role they have decides it, so put your highest rank at the top.
+
+A few things to know:
+
+- **Someone who is offline** is brought up to date when they next join.
+- **Groups that are not in the list are left alone.** If you make someone superadmin by hand and there is no mapping for it, role sync does not touch them.
+- **Leaving the Discord server or unlinking** takes back what Heimdall gave. A rank earned in game stays in the game.
+- **Removing a mapping or a server** changes nobody. Players and members keep what they have.
+- The bot needs the **Manage Roles** permission, and its own role has to be above the roles it gives.
+
+<Warning>
+If a role here gives an admin group, anyone who can give out that role in Discord can make people admins on the game server. With **Both ways** on all servers, anyone who can make an admin on one server makes them an admin on every server.
+</Warning>
+
+## Data and events from other addons
+
+An addon on your server can share two things with Discord:
+
+- **Data** answers a question, such as "what is in this player's inventory". Members see their own with `/gmod data`. Seeing someone else's needs `gmod.view_data`. The answer is only shown to the person who asked, unless they set `show`.
+- **Events** say that something happened, such as a rare unboxing. Choose which ones are posted, where, and with what message on <DashboardLink to="gmod/events">**Garry's Mod \> Events & Data**</DashboardLink>.
+
+Neither one works until an addon offers it. If you did not write the addon, ask its author, or add a small file of your own as shown below. Anything offered appears on the **Events & Data** page when the server connects.
+
+### Example: an inventory and an unboxing addon
+
+This file adds an **Inventory** panel to `/gmod data`, and an **Unboxes** event. Save it as `lua/autorun/server/my_heimdall.lua` in an addon of your own. The table and hook names are made up, so replace them with the ones your addons use.
+
+```lua
+hook.Add("HeimdallReady", "MyServer", function()
+  Heimdall.RegisterData("inventory", {
+    label = "Inventory",
+    fetch = function(steamid64, done)
+      -- The player may be offline, so this reads the database.
+      local items = sql.Query(
+        "SELECT name, amount FROM my_inventory WHERE owner = "
+          .. sql.SQLStr(steamid64) .. " ORDER BY amount DESC LIMIT 25"
+      )
+      if items == false then
+        done(nil, "The inventory could not be read.")
+        return
+      end
+      local rows = {}
+      for _, item in ipairs(items or {}) do
+        rows[#rows + 1] = { label = item.name, value = item.amount }
+      end
+      done(rows)
+    end,
+  })
+
+  Heimdall.RegisterEvent("unbox", { label = "Unboxes", fields = { "item", "rarity" } })
+end)
+
+-- Runs when your unboxing addon says a crate was opened.
+hook.Add("MyUnboxAddon_Opened", "MyServer", function(ply, item, rarity)
+  if Heimdall then
+    Heimdall.Emit("unbox", ply, { item = item, rarity = rarity })
+  end
+end)
+```
+
+After restarting the server, a member can run `/gmod data` and pick **Inventory**. On the **Events & Data** page, the message for an unboxing could be:
+
+```text
+**{player}** unboxed {item} ({rarity}) on {server}
+```
+
+`{player}`, `{member}` and `{server}` are filled in for every event. `{member}` is the linked Discord member, or the Steam name when there is none. Nobody is pinged by it.
+
+### Rules for addon authors
+
+- `HeimdallReady` runs once, when every addon has loaded. After changing your file, run `heimdall addons` in the server's console to run it again and see what is registered.
+- `steamid64` is text, not a number. Call `done` once, right away or later. After 10 seconds Discord shows an error instead.
+- Up to 25 rows are shown.
+- If there is nothing to show because something went wrong, call `done(nil, "why")`.
+- Names are lower case letters, digits and `_`, at most 32 characters.
+- `Heimdall.Emit` can be called while the server is not connected. Events wait for up to a minute, then they are left out.
+- Never put a value into a query without `sql.SQLStr` or a prepared query.
+
+## Permissions
+
+| Action | Permission key |
+| --- | --- |
+| See the servers, and use `/gmod status` | `gmod.view_status` |
+| Link a Steam account and see your own data | `gmod.use_linking` |
+| See another player's data | `gmod.view_data` |
+| Add, edit and remove servers | `gmod.manage_servers` |
+| Set up chat channels | `gmod.manage_chat` |
+| Post status cards and choose offline alerts | `gmod.manage_status` |
+| See linked accounts and remove links | `gmod.manage_accounts` |
+| Change role sync | `gmod.manage_role_sync` |
+| Choose event messages | `gmod.manage_events` |
+
+## Troubleshooting
+
+**The server does not connect.** Run `heimdall status` in its console. It says what is wrong. `heimdall reconnect` tries again right away.
+
+**`/gmod` is not in Discord.** The command appears once your Discord server has a Garry's Mod server connected.
+
+**Role sync does nothing for someone.** Check that they linked their Steam account, and that the bot's role is above the role in the mapping. A mapping of a group that your admin mod does not have cannot work either.
+
+**A player's group was changed back.** With **Role gives the group**, Discord decides. Change their role instead, or set the mapping to **Both ways**.
