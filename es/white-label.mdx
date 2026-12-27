@@ -1,0 +1,209 @@
+---
+title: "White-Label"
+description: "Qué es White-Label, qué ven tus miembros, qué sigue llevando el nombre de Heimdall y cómo configurar tu propio bot."
+icon: "tag"
+---
+
+import { DashboardLink } from "/snippets/dashboard-link.jsx";
+
+White-Label es Heimdall funcionando como tu propio bot de Discord. Creas un bot en Discord con tu nombre y tu avatar, y nosotros ejecutamos Heimdall en él. Tus miembros ven tu bot en la lista de miembros, en los comandos y en cada mensaje. No ven el bot de Heimdall, porque no está en tu servidor.
+
+No tienes que alojar nada. Nosotros ejecutamos el bot, lo actualizamos con cada versión de Heimdall y lo mantenemos en línea. No necesitas programar ni tener una máquina propia.
+
+Incluye todo lo de [Premium](/es/premium) en cada servidor donde esté el bot. Encaja con redes, agencias, tiendas y comunidades que quieren una sola marca en todas partes.
+
+<Frame>
+  ![La página Whitelabel Bot con un bot en marcha llamado Acme Bot, su lista de servidores y su servidor de pruebas](/images/White_Label_Manage.png)
+</Frame>
+
+## En qué se diferencia
+
+| | Heimdall (Free o Premium) | White-Label |
+| --- | --- | --- |
+| Bot en tu servidor | El bot compartido de Heimdall | Tu propio bot |
+| Nombre, avatar y perfil | Los de Heimdall | Los tuyos |
+| Pie "Powered by Heimdall.gg" | Aparece en Free, se puede cambiar en Premium | Tú eliges, para todo el bot |
+| Estado en la lista de miembros | El de Heimdall | El tuyo |
+| Dirección del panel, de las apelaciones y de la página de baneos | La nuestra | La nuestra o tu propio dominio |
+| Límites y funciones | Free o Premium | Los mismos que Premium |
+| Se paga por | Servidor | Plaza (una plaza es un servidor) |
+
+## Qué lleva tu marca
+
+- **El propio bot.** Su nombre, avatar, banner y perfil salen de tu aplicación de Discord. Cámbialos en el [Discord Developer Portal](https://discord.com/developers/applications).
+- **Su estado.** Hasta 10 estados personalizados, que se muestran por turnos. Consulta [Estado personalizado](#custom-status).
+- **El pie de los mensajes.** Puedes desactivar el pie "Powered by Heimdall.gg". Consulta [Quitar el pie](#remove-the-footer).
+- **Las páginas de apelaciones y de baneos.** Tu nombre, logo, icono de pestaña y colores. Consulta [Pon tu marca en las páginas web](#brand-your-web-pages).
+- **Las direcciones web.** El panel, el sitio de apelaciones y la página de baneos pueden usar cada uno tu propio dominio. Consulta [Usa tu propio dominio](#use-your-own-domain).
+
+### Qué sigue diciendo Heimdall
+
+White-Label cambia el bot, no cada palabra del producto. Esto se queda igual:
+
+- El panel web conserva el logo de Bifröst y el nombre de Heimdall, también en tu propio dominio. Lo ve tu staff; tus miembros normalmente no.
+- Algunos textos del bot nombran a Heimdall. Por ejemplo, los errores de permisos que ve el staff y la moneda "Heimdall Coins" de los comandos de [economía](/es/games/economy).
+
+## Qué necesitas
+
+- Una suscripción a White-Label con una plaza por cada servidor.
+- Una cuenta de Discord con la que crear la aplicación del bot. Se tarda unos minutos y es gratis.
+- El permiso **Manage Server** (gestionar servidor) en cada servidor al que quieras añadir el bot.
+
+<span id="set-up-your-bot"></span>
+## Configura tu bot
+
+<Steps>
+  <Step title="Suscríbete">
+    Elige White-Label en la [página de precios](https://heimdall.gg/pricing/) y cuántas plazas necesitas. Después del pago, la configuración se abre en el panel. También puedes llegar más tarde: abre el menú de tu perfil, elige **Whitelabel Bot** y luego **Start setup** (empezar la configuración).
+  </Step>
+
+  <Step title="Crea tu aplicación de Discord">
+    Abre el [Discord Developer Portal](https://discord.com/developers/applications) y haz clic en **New Application**. Ponle el nombre que debe tener tu bot y define su avatar.
+  </Step>
+
+  <Step title="Activa dos intents">
+    En la pestaña **Bot** de la aplicación, en **Privileged Gateway Intents**, activa **Server Members Intent** y **Message Content Intent**. El bot no puede arrancar sin ellos. Consulta [Intents privilegiados](#privileged-intents).
+  </Step>
+
+  <Step title="Conecta el bot">
+    En la misma pestaña **Bot**, haz clic en **Reset Token** y copia el token. Pégalo en la configuración y haz clic en **Validate & provision** (validar y poner en marcha). Lo comprobamos con Discord, lo guardamos cifrado y no lo volvemos a mostrar.
+  </Step>
+
+  <Step title="Espera a que arranque">
+    El primer arranque suele tardar uno o dos minutos. La página avanza sola cuando tu bot está en línea.
+  </Step>
+
+  <Step title="Añade tus servidores">
+    En **Servers** (servidores), elige un servidor. La invitación de Discord se abre en una pestaña nueva con ese servidor ya elegido. Termina la invitación allí. Tu bot solo se queda en los servidores de esta lista.
+  </Step>
+
+  <Step title="Hazlo tuyo">
+    Desactiva el pie, define un estado y pon tu marca en tus páginas, como se explica más abajo. Después configura las funciones en el panel como siempre.
+  </Step>
+</Steps>
+
+<Warning>
+  El token de tu bot es su contraseña. Pégalo solo en la página **Whitelabel Bot**. Nunca te lo pedimos en un ticket ni por mensaje directo. Si se filtra, restablécelo en el Developer Portal y pega el nuevo en **Bot token**.
+</Warning>
+
+Si te atascas, abre un ticket en el [servidor de soporte](https://discord.bifrost.gg).
+
+### Si el servidor ya usa Heimdall
+
+No dejes los dos bots en el mismo servidor, porque responderían los dos. Usa **Move settings** (mover ajustes) junto al servidor para copiar sus ajustes, tickets, casos, niveles y paneles a tu bot. El bot principal de Heimdall sale cuando termina el traslado. Consulta [Mover un servidor a White-Label o desde White-Label](/white-label-moves) (en inglés).
+
+## Plazas y servidores
+
+Una plaza cubre un servidor. El panel llama **slots** a las plazas. Si quieres tu bot en tres servidores, necesitas tres plazas, todas en una sola suscripción y con el mismo bot.
+
+- **Para añadir plazas,** haz clic en **Change slots** (cambiar plazas) en la página **Whitelabel Bot**. Pagas ahora lo que queda del periodo de facturación, y las plazas están listas cuando se completa el pago.
+- **Para quitar plazas,** usa el mismo botón. El cambio se aplica en tu próxima renovación. Si las estás usando todas, quita antes servidores de la lista.
+- **Para cambiar un servidor por otro,** quítalo de la lista y añade el nuevo. Tu bot sale del antiguo. No tiene coste adicional.
+
+Puedes elegir hasta 50 plazas por tu cuenta. Abre un ticket si necesitas más.
+
+### Servidor de pruebas gratis
+
+También tienes un servidor de pruebas que no gasta ninguna plaza, para probar cambios antes de que los vean tus miembros.
+
+- Debe ser tuyo o del propietario de uno de tus servidores de pago.
+- Puede tener como máximo 30 miembros, contando los bots.
+- Puedes cambiarlo por otro servidor una vez por semana.
+
+Si deja de cumplir las dos primeras reglas, la página te avisa y el bot sale a las 72 horas.
+
+## Pon tu marca en el bot
+
+Estos ajustes están en la página **Whitelabel Bot**, en el menú de tu perfil del panel. Los cambios llegan a tu bot en directo a los pocos momentos de guardarlos.
+
+<span id="remove-the-footer"></span>
+### Quitar el pie
+
+Los mensajes del bot terminan con "Powered by Heimdall.gg" hasta que lo desactivas. En **Branding** (marca), desactiva **Show "Powered by" footer**. Se aplica a todos los servidores donde está tu bot.
+
+<Frame>
+  ![La tarjeta Branding con el pie Powered by desactivado y la marca de las páginas de apelaciones rellenada](/images/White_Label_Branding.png)
+</Frame>
+
+Para añadir tu propio texto de pie en un servidor, usa <DashboardLink to="settings/branding">**Settings \> Branding**</DashboardLink> (Ajustes > Marca).
+
+<span id="brand-your-web-pages"></span>
+### Pon tu marca en las páginas web
+
+En **Appeal page branding** (marca de las páginas de apelaciones), define el nombre de tu marca, el logo, el favicon, dos colores de acento y un estilo de fondo. Las imágenes deben ser enlaces `https`. Tus [páginas de apelaciones](/es/moderation/appeals) y las páginas de baneos de Minecraft los usan en lugar de los nuestros.
+
+Para no mostrar ninguna marca en la página de baneos de un servidor, desactiva **Show branding** en <DashboardLink to="cases/bans-page">**Cases \> Bans Page**</DashboardLink> (Casos > Página de baneos).
+
+<span id="use-your-own-domain"></span>
+### Usa tu propio dominio
+
+El panel, el sitio de apelaciones y la página de baneos tienen cada uno su propia dirección. Para cada uno, elige una de estas opciones:
+
+- **Un subdominio** de un dominio nuestro. Escribe un nombre, elige un dominio de la lista y guarda.
+- **Un dominio personalizado** tuyo, como `bot.yourbrand.com`. Escríbelo y añade en tu proveedor de DNS el registro `CNAME` que muestra la página. Se activa solo cuando el registro es visible, y **Recheck** (volver a comprobar) lo intenta antes.
+
+Si no eliges ninguna, tus enlaces usan nuestras direcciones compartidas.
+
+<span id="custom-status"></span>
+### Estado personalizado
+
+Tu bot puede mostrar un estado personalizado en la lista de miembros, e ir rotando entre varios. Usa la tarjeta **Custom status** (estado personalizado).
+
+- Añade hasta 10 estados. Con dos o más, el bot los va mostrando por orden.
+- Elige cada cuánto rota, desde cada 15 segundos hasta una vez al día. Por defecto, cada minuto.
+- Cada estado tiene un tipo: **Playing** (Jugando a), **Watching** (Viendo), **Listening to** (Escuchando), **Competing in** (Compitiendo en) o **Custom** (personalizado: solo tu texto, sin verbo delante).
+- Cada estado puede tener hasta 128 caracteres.
+
+Dos marcadores muestran cifras en directo:
+
+| Marcador | Muestra |
+| --- | --- |
+| `{servers}` | En cuántos servidores está tu bot |
+| `{members}` | El número total de miembros de esos servidores |
+
+Por ejemplo, `Watching over {members} members` se muestra como "Watching over 1,234 members". Las cifras se actualizan más o menos cada 10 minutos cuando las usa un único estado, y cada vez que el bot rota cuando tienes varios.
+
+<Note>
+  Discord limita la frecuencia con la que un bot puede cambiar de estado, y por eso la rotación más rápida es de 15 segundos.
+</Note>
+
+<span id="privileged-intents"></span>
+## Intents privilegiados
+
+Discord te pide activar dos ajustes antes de que un bot pueda leer los datos de miembros y mensajes. En el [Discord Developer Portal](https://discord.com/developers/applications), abre tu aplicación, ve a la pestaña **Bot** y, en **Privileged Gateway Intents**, configura:
+
+| Intent | Ajuste | Por qué |
+| --- | --- | --- |
+| Server Members Intent | Activado | Los permisos, la moderación, los mensajes de bienvenida, los roles automáticos y la sincronización de roles necesitan los datos de miembros y roles |
+| Message Content Intent | Activado | Los tickets, el modmail, el automod, el registro de mensajes y la traducción leen el contenido de los mensajes |
+| Presence Intent | Desactivado | Heimdall nunca lee la presencia |
+
+Si alguno de los intents necesarios está desactivado, Discord rechaza el inicio de sesión del bot y no arrancará. Actívalo y haz clic en **Re-provision** (volver a poner en marcha).
+
+Por debajo de 10.000 usuarios, basta con activarlos. Cuando tu bot llega a 10.000 usuarios únicos alcanzables, Discord envía un mensaje directo a la cuenta propietaria de la aplicación para pedirte que solicites la revisión de los intents en un plazo de 90 días. El bot sigue funcionando hasta entonces, pero si se te pasa el plazo, Discord desactiva los intents.
+
+<Card title="Solicitar los intents privilegiados" icon="shield-check" href="https://heimdall.gg/guides/privileged-intents/">
+  Respuestas para copiar y pegar en cada pregunta del formulario de revisión de intents de Discord, personalizadas con el nombre de tu bot, además de las capturas que hay que adjuntar.
+</Card>
+
+<span id="pricing"></span>
+## Precios
+
+| Facturación | Precio |
+| --- | --- |
+| Mensual | £9.99 por plaza |
+| Anual | £95.99 por plaza |
+
+Los precios incluyen el IVA. Premium está incluido, así que no necesitas un plan Premium aparte para esos servidores. [Odin AI](/es/ai/odin) es un complemento opcional aparte.
+
+<span id="if-you-cancel-or-a-payment-fails"></span>
+## Si cancelas o falla un pago
+
+| Qué pasa | Tu bot |
+| --- | --- |
+| Falla el pago de una renovación | Sigue en línea mientras se reintenta el pago, durante un máximo de 21 días |
+| Cancelas | Sigue en línea hasta el final del periodo que has pagado y luego se desconecta |
+
+No hay días extra cuando termina una suscripción cancelada. El periodo de gracia de 14 días de la [página de Premium](/es/premium#how-limits-are-enforced) no mantiene en línea un bot de White-Label.
+
+No se borra nada cuando el bot se desconecta. Si te vuelves a suscribir con la misma cuenta de Discord, tu bot vuelve con sus ajustes y sus datos. Si prefieres seguir con el bot principal de Heimdall, invítalo y [recupera tus ajustes](/white-label-moves#bringing-settings-back-after-white-label-ends) (en inglés).

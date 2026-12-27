@@ -1,14 +1,16 @@
 ---
-title: "PremiumとWhite-Label"
-description: "Heimdall PremiumとWhite-Labelで使えるようになる機能、解除される制限、料金、アップグレードの方法。"
+title: "Premium"
+description: "Heimdall Premiumで使えるようになる機能、解除される制限、料金、アップグレードの方法。"
 icon: "crown"
 ---
 
 import { DashboardLink } from "/snippets/dashboard-link.jsx";
 
-Heimdallは、どんな規模のDiscordサーバーでも無料で使え、メンバー数の上限もありません。Freeにはすべてのコアプラグインが含まれていて、コミュニティをまるごと運営できるだけのたっぷりの制限があります。Premiumはそうした制限を解除し、パワー機能を使えるようにします。White-Labelでは、さらにあなた独自のブランドを加えられます。
+Heimdallは、どんな規模のDiscordサーバーでも無料で使え、メンバー数の上限もありません。Freeにはすべてのコアプラグインが含まれていて、コミュニティをまるごと運営できるだけのたっぷりの制限があります。Premiumはそうした制限を解除し、パワー機能を使えるようにします。
 
-プランを比較している場合は、[料金ページ](https://bifrost.gg/heimdall/pricing) にすべてのプランを並べた詳しい比較があります。
+Botを自分の名前とアバターで動かしたい場合は、Premiumのすべての機能を含む [White-Label](/ja/white-label) があります。
+
+プランを比較している場合は、[料金ページ](https://heimdall.gg/pricing/) にすべてのプランを並べた詳しい比較があります。
 
 ## Premiumで使えるようになること
 
@@ -76,76 +78,28 @@ Premiumでできることは2つです。Freeのすべての利用上限を引�
 
 ## White-Label
 
-White-Labelは最上位のプランです。Premiumのすべての機能を含み、さらにBotをあなたのものにします。
-
-- Botのメッセージや埋め込みから、HeimdallとBifröstのブランド表示をすべて取り除きます
-- あなた自身のBotとして、そのBotの名前、アバター、トークンで動きます
-- ネットワーク、代理店、ブランドを持つコミュニティ向けに作られています
-
-White-Labelはシート単位のライセンスです。1シートで、White-Label化したサーバー1つをカバーします。3つのサーバーでWhite-LabelのBotを運用するなら3シートで、シートはいつでも追加・削除できます。
-
-<Note>
-  White-Labelはあなた自身のBotアプリケーションで動くため、導入にはBotのトークンが必要です。セットアップの手助けが必要な場合は、[サポートサーバー](https://discord.bifrost.gg) でチケットを作成してください。
-</Note>
-
-### 特権インテント
-
-HeimdallがあなたのBotアプリケーションを動かすには、事前に2つの特権ゲートウェイインテントをオンにしておく必要があります。[Discord Developer Portal](https://discord.com/developers/applications) でアプリケーションを開き、**Bot** タブの **Privileged Gateway Intents** で次のように設定します。
-
-| インテント | 設定 | 理由 |
-| --- | --- | --- |
-| Server Members Intent | オン | 権限、モデレーション、ウェルカムメッセージ、自動ロール、ロール同期のすべてに、メンバーとロールのデータが必要です |
-| Message Content Intent | オン | チケット、Modmail、automod、メッセージのログ、翻訳のすべてが、メッセージの内容を読み取ります |
-| Presence Intent | オフ | Heimdallがプレゼンスを読み取ることはありません |
-
-必要なインテントのどちらかがオフだと、DiscordはBotのログインを拒否し、Botは起動しません。オンにしてから、もう一度導入してください。
-
-ユーザー数が10,000人未満なら、インテントを切り替えるだけで十分です。Botが到達可能なユニークユーザー数が10,000人に達すると、Discordがアプリケーションを所有するアカウントにDMを送り、90日後を期限としてインテントの審査を申請するよう求めます。それまでBotは動き続けますが、期限を過ぎるとDiscordがインテントをオフにします。
-
-<Card title="特権インテントを申請する" icon="shield-check" href="https://bifrost.gg/heimdall/guides/privileged-intents">
-  Discordのインテント審査フォームのすべての質問に対する、Botの名前入りのコピー＆ペースト用の回答と、添付するスクリーンショット。
-</Card>
-
-### カスタムステータス
-
-White-LabelのBotは、メンバーリストにカスタムステータスを表示でき、複数のステータスを順番に切り替えることもできます。設定するには、ダッシュボードでプロフィールメニューを開き、**Whitelabel Bot** を選んで **Custom status**（カスタムステータス）カードを探します。変更は保存してから数秒で稼働中のBotに反映されます。
-
-- ステータスは最大10個まで追加できます。2つ以上あると、Botは順番に切り替えて表示します。
-- 切り替えの間隔は、15秒ごとから1日1回まで選べます。デフォルトは1分ごとです。
-- 各ステータスには種類があります：**Playing**（プレイ中）、**Watching**（視聴中）、**Listening to**（再生中）、**Competing in**（参戦中）、**Custom**（カスタム。前に動詞を付けず、テキストだけを表示）。
-- 各ステータスは最大128文字です。
-
-2つのプレースホルダーで、リアルタイムの数字を入れられます。
-
-| プレースホルダー | 表示される内容 |
-| --- | --- |
-| `{servers}` | Botが参加しているサーバーの数 |
-| `{members}` | それらのサーバーの合計メンバー数 |
-
-たとえば `Watching over {members} members` は「Watching over 1,234 members」と表示されます。数字は、ステータスが1つだけの場合は約10分ごとに、複数ある場合はBotが切り替えるたびに更新されます。
-
-<Note>
-  DiscordはBotがステータスを変更できる頻度を制限しているため、最も速い切り替え間隔は15秒になっています。
-</Note>
+[White-Label](/ja/white-label) は、このページのすべての機能を含み、Heimdallをあなた自身のDiscord Botとして、あなたの名前とアバターで動かします。どんなプランか、シートの仕組み、セットアップの方法は [専用のページ](/ja/white-label) で説明しています。
 
 ## 料金
 
 | プラン | 月払い | 年払い |
 | --- | --- | --- |
 | Premium | £5.99/月 | £57.99/年 |
-| White-Label | 1シートあたり£9.99/月 | 1シートあたり£95.99/年 |
 
-年払いは月払いより約20%お得で、価格はすべてVAT込みです。Odin AIは別料金のオプションのアドオンです。料金については [Odin AI](/ja/ai/odin) を参照してください。
+年払いは月払いより約20%お得で、価格はすべてVAT込みです。Odin AIは別料金のオプションのアドオンです。料金については [Odin AI](/ja/ai/odin) を、1シートあたりの価格については [White-Label](/ja/white-label#pricing) を参照してください。
 
 <Note>
   一律料金の開始前から契約していますか？既存のプランと料金はそのままです。旧プランはこれまでとまったく同じように使え、移行や再請求は一切ありません。
 </Note>
 
+<span id="how-limits-are-enforced"></span>
 ## 制限の適用方法
 
 制限は、設定を作成または編集するときに確認され、Botの稼働中に確認されることはありません。制限にぶつかるのは新しく何かを追加するときだけなので、進行中のチケット、automod、その他すべての機能は、プランに関係なく動き続けます。
 
-有料プランからダウングレードしても、何も削除されません。
+更新の支払いに失敗した場合、支払いが再試行されている間、最長21日間はPremiumをそのまま使えます。
+
+Premiumを解約またはダウングレードしても、何も削除されません。[White-LabelのBot](/ja/white-label#if-you-cancel-or-a-payment-fails) の場合は、Bot自体が止まるため扱いが異なります。
 
 <Steps>
   <Step title="請求期間の終了">
@@ -174,8 +128,8 @@ White-LabelのBotは、メンバーリストにカスタムステータスを表
     [bot.bifrost.gg](https://bot.bifrost.gg) にログインして、サーバーを選びます。
   </Step>
 
-  <Step title="Billingを開く">
-    **Billing**（請求）エリアを開き、**Premium** または **White-Label** を、月払いか年払いで選びます。
+  <Step title="Premiumを選ぶ">
+    サイドバーの一番下にある自分の名前をクリックし、**Upgrade**（アップグレード）をクリックします。月払いか年払いを選びます。
   </Step>
 
   <Step title="購入手続きを完了する">
@@ -183,4 +137,4 @@ White-LabelのBotは、メンバーリストにカスタムステータスを表
   </Step>
 </Steps>
 
-[料金ページ](https://bifrost.gg/heimdall/pricing) から始めることもできます。
+[料金ページ](https://heimdall.gg/pricing/) から始めることもできます。White-Labelを使いたい場合は、[Botをセットアップする](/ja/white-label#set-up-your-bot) を参照してください。

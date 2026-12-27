@@ -1,0 +1,201 @@
+---
+title: "White-Label"
+description: "What White-Label is, what your members see, what stays Heimdall's, and how to set up your own bot."
+icon: "tag"
+---
+
+import { DashboardLink } from "/snippets/dashboard-link.jsx";
+
+White-Label is Heimdall running as your own Discord bot. You create a bot in Discord with your name and avatar, and we run Heimdall on it. Your members see your bot in the member list, in commands and on every message. They do not see the Heimdall bot, because it is not in your server.
+
+You do not host anything. We run the bot, update it with each Heimdall release and keep it online. You need no code and no server of your own.
+
+It includes everything in [Premium](/premium) for every server the bot is in. It suits networks, agencies, stores and communities that want one brand everywhere.
+
+<Frame>
+  ![The Whitelabel Bot page, showing a running bot called Acme Bot with its server list and test server](/images/White_Label_Manage.png)
+</Frame>
+
+## How it compares
+
+| | Heimdall (Free or Premium) | White-Label |
+| --- | --- | --- |
+| Bot in your server | The shared Heimdall bot | Your own bot |
+| Name, avatar and profile | Heimdall's | Yours |
+| "Powered by Heimdall.gg" footer | Shown on Free, can be changed on Premium | You choose, for the whole bot |
+| Status in the member list | Heimdall's | Yours |
+| Dashboard, appeals and bans page address | Ours | Ours, or your own domain |
+| Limits and features | Free or Premium | Same as Premium |
+| Priced per | Server | Seat (one seat is one server) |
+
+## What carries your brand
+
+- **The bot itself.** Its name, avatar, banner and profile come from your Discord application. Change them in the [Discord Developer Portal](https://discord.com/developers/applications).
+- **Its status.** Up to 10 custom statuses, shown in turn. See [Custom status](#custom-status).
+- **Message footers.** You can turn off the "Powered by Heimdall.gg" footer. See [Remove the footer](#remove-the-footer).
+- **Appeal pages and bans pages.** Your name, logo, tab icon and colours. See [Brand your web pages](#brand-your-web-pages).
+- **Web addresses.** The dashboard, appeals site and bans page can each use your own domain. See [Use your own domain](#use-your-own-domain).
+
+### What still says Heimdall
+
+White-Label changes the bot, not every word in the product. These stay the same:
+
+- The web dashboard keeps the Bifröst logo and the Heimdall name, including on your own domain. Your staff see this, your members normally do not.
+- Some bot text names Heimdall. Examples are permission errors shown to staff and the "Heimdall Coins" currency in the [economy](/games/economy) commands.
+
+## What you need
+
+- A White-Label subscription with a seat for each server.
+- A Discord account to create the bot application with. It takes a few minutes and is free.
+- **Manage Server** in each server you want to add the bot to.
+
+## Set up your bot
+
+<Steps>
+  <Step title="Subscribe">
+    Choose White-Label on the [pricing page](https://heimdall.gg/pricing/) and pick how many seats you need. After checkout, setup opens on the dashboard. You can also reach it later: open your profile menu, choose **Whitelabel Bot**, then **Start setup**.
+  </Step>
+
+  <Step title="Create your Discord application">
+    Open the [Discord Developer Portal](https://discord.com/developers/applications) and click **New Application**. Give it the name your bot should have, and set its avatar.
+  </Step>
+
+  <Step title="Turn on two intents">
+    On the application's **Bot** tab, under **Privileged Gateway Intents**, turn on **Server Members Intent** and **Message Content Intent**. The bot cannot start without them. See [Privileged intents](#privileged-intents).
+  </Step>
+
+  <Step title="Connect the bot">
+    On the same **Bot** tab, click **Reset Token** and copy the token. Paste it into setup and click **Validate & provision**. We check it with Discord, store it encrypted and never show it again.
+  </Step>
+
+  <Step title="Wait for it to start">
+    The first start usually takes a minute or two. The page moves on by itself when your bot is online.
+  </Step>
+
+  <Step title="Add your servers">
+    Under **Servers**, pick a server. Discord's invite opens in a new tab with that server already chosen. Finish the invite there. Your bot only stays in servers on this list.
+  </Step>
+
+  <Step title="Make it yours">
+    Turn off the footer, set a status and brand your pages, as described below. Then set up features in the dashboard as normal.
+  </Step>
+</Steps>
+
+<Warning>
+  Your bot's token is its password. Only paste it into the **Whitelabel Bot** page. We never ask for it in a ticket or a direct message. If it leaks, reset it in the Developer Portal and paste the new one under **Bot token**.
+</Warning>
+
+If you get stuck, open a ticket in the [support server](https://discord.bifrost.gg).
+
+### If the server already uses Heimdall
+
+Do not leave both bots in one server, because both would answer. Use **Move settings** next to the server to copy its settings, tickets, cases, levels and panels to your bot. The main Heimdall bot leaves when the move is done. See [Moving a server to or from White-Label](/white-label-moves).
+
+## Seats and servers
+
+One seat covers one server. The dashboard calls seats **slots**. If you want your bot in three servers, you need three seats, all on one subscription and all using the same bot.
+
+- **To add seats,** click **Change slots** on the **Whitelabel Bot** page. You pay now for the rest of the billing period, and the seats are ready once the payment goes through.
+- **To remove seats,** use the same button. The change happens at your next renewal. Remove servers from the list first if you are using them all.
+- **To swap a server,** remove it from the list and add another. Your bot leaves the old one. There is no extra charge.
+
+You can choose up to 50 seats yourself. Open a ticket if you need more.
+
+### Free test server
+
+You also get one test server that does not use a seat, so you can try changes before your members see them.
+
+- You must own it, or the owner of one of your paid servers must.
+- It can have at most 30 members, counting bots.
+- You can change it to a different server once a week.
+
+If it stops meeting the first two rules, the page warns you and the bot leaves after 72 hours.
+
+## Brand your bot
+
+These settings are on the **Whitelabel Bot** page, in your profile menu on the dashboard. Changes reach your live bot within a few moments of saving.
+
+### Remove the footer
+
+Bot messages end with "Powered by Heimdall.gg" until you turn it off. Under **Branding**, switch off **Show "Powered by" footer**. It applies to every server your bot is in.
+
+<Frame>
+  ![The Branding card with the Powered by footer switched off and the appeal page branding filled in](/images/White_Label_Branding.png)
+</Frame>
+
+To add your own footer text in one server, use <DashboardLink to="settings/branding">**Settings \> Branding**</DashboardLink>.
+
+### Brand your web pages
+
+Under **Appeal page branding**, set your brand name, logo, favicon, two accent colours and a background style. Images must be `https` links. Your [appeal pages](/moderation/appeals) and Minecraft bans pages use them in place of ours.
+
+To show no brand at all on a server's bans page, turn off **Show branding** in <DashboardLink to="cases/bans-page">**Cases \> Bans Page**</DashboardLink>.
+
+### Use your own domain
+
+The dashboard, the appeals site and the bans page each have their own address. For each one, choose either:
+
+- **A subdomain** of a domain we run. Type a name, pick a domain from the list and save.
+- **A custom domain** you own, such as `bot.yourbrand.com`. Enter it, then add the `CNAME` record the page shows at your DNS provider. It goes live by itself once the record is visible, and **Recheck** tries again sooner.
+
+Without either, your links use our shared addresses.
+
+### Custom status
+
+Your bot can show a custom status in the member list, and rotate through several of them. Use the **Custom status** card.
+
+- Add up to 10 statuses. With two or more, the bot cycles through them in order.
+- Choose how often it rotates, from every 15 seconds up to once a day. The default is every minute.
+- Each status has a type: **Playing**, **Watching**, **Listening to**, **Competing in**, or **Custom** (your text on its own, with no verb in front).
+- Each status can be up to 128 characters.
+
+Two placeholders fill in live numbers:
+
+| Placeholder | Shows |
+| --- | --- |
+| `{servers}` | How many servers your bot is in |
+| `{members}` | The total member count across those servers |
+
+For example, `Watching over {members} members` shows as "Watching over 1,234 members". The numbers refresh about every 10 minutes when a single status uses them, and each time the bot rotates when you have several.
+
+<Note>
+  Discord limits how often a bot can change its status, which is why the fastest rotation is 15 seconds.
+</Note>
+
+## Privileged intents
+
+Discord makes you switch on two settings before a bot can read member and message data. In the [Discord Developer Portal](https://discord.com/developers/applications), open your application, go to the **Bot** tab, and under **Privileged Gateway Intents** set:
+
+| Intent | Setting | Why |
+| --- | --- | --- |
+| Server Members Intent | On | Permissions, moderation, welcome messages, autoroles, and role sync all need member and role data |
+| Message Content Intent | On | Tickets, modmail, automod, message logging, and translation all read message content |
+| Presence Intent | Off | Heimdall never reads presence |
+
+If either required intent is off, Discord refuses the bot's login and it will not start. Turn it on, then click **Re-provision**.
+
+Below 10,000 users, switching them on is all you need to do. Once your bot reaches 10,000 unique reachable users, Discord sends a direct message to the account that owns the application, asking you to apply for intent review within 90 days. The bot keeps working until then, but if you miss the deadline Discord switches the intents off.
+
+<Card title="Applying for privileged intents" icon="shield-check" href="https://heimdall.gg/guides/privileged-intents/">
+  Copy-paste answers for every question on Discord's intent review form, personalised with your bot's name, plus the screenshots to attach.
+</Card>
+
+## Pricing
+
+| Billing | Price |
+| --- | --- |
+| Monthly | £9.99 per seat |
+| Annual | £95.99 per seat |
+
+Prices include VAT. Premium is included, so you do not need a separate Premium plan for those servers. [Odin AI](/ai/odin) is a separate optional add-on.
+
+## If you cancel or a payment fails
+
+| What happens | Your bot |
+| --- | --- |
+| A renewal payment fails | Stays online while the payment is retried, for up to 21 days |
+| You cancel | Stays online until the end of the period you have paid for, then goes offline |
+
+There are no extra days after a cancelled subscription ends. The 14-day grace period on the [Premium page](/premium#how-limits-are-enforced) does not keep a White-Label bot online.
+
+Nothing is deleted when the bot goes offline. If you subscribe again with the same Discord account, your bot comes back with its settings and data. If you would rather carry on with the main Heimdall bot, invite it and [bring your settings back](/white-label-moves#bringing-settings-back-after-white-label-ends).

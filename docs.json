@@ -26,6 +26,7 @@
                   "permissions",
                   "settings",
                   "premium",
+                  "white-label",
                   "white-label-moves"
                 ]
               },
@@ -155,6 +156,7 @@
                   "es/permissions",
                   "es/settings",
                   "es/premium",
+                  "es/white-label",
                   "white-label-moves"
                 ]
               },
@@ -284,6 +286,7 @@
                   "pt-BR/permissions",
                   "pt-BR/settings",
                   "pt-BR/premium",
+                  "pt-BR/white-label",
                   "white-label-moves"
                 ]
               },
@@ -413,6 +416,7 @@
                   "fr/permissions",
                   "fr/settings",
                   "fr/premium",
+                  "fr/white-label",
                   "white-label-moves"
                 ]
               },
@@ -542,6 +546,7 @@
                   "de/permissions",
                   "de/settings",
                   "de/premium",
+                  "de/white-label",
                   "white-label-moves"
                 ]
               },
@@ -671,6 +676,7 @@
                   "ja/permissions",
                   "ja/settings",
                   "ja/premium",
+                  "ja/white-label",
                   "white-label-moves"
                 ]
               },

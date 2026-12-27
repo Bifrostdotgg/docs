@@ -1,0 +1,209 @@
+---
+title: "White-Label"
+description: "Was White-Label ist, was deine Mitglieder sehen, was den Namen Heimdall behält und wie du deinen eigenen Bot einrichtest."
+icon: "tag"
+---
+
+import { DashboardLink } from "/snippets/dashboard-link.jsx";
+
+White-Label ist Heimdall, das als dein eigener Discord-Bot läuft. Du erstellst in Discord einen Bot mit deinem Namen und Avatar, und wir betreiben Heimdall darauf. Deine Mitglieder sehen deinen Bot in der Mitgliederliste, in Befehlen und bei jeder Nachricht. Den Heimdall-Bot sehen sie nicht, weil er nicht auf deinem Server ist.
+
+Du musst nichts hosten. Wir betreiben den Bot, aktualisieren ihn mit jedem Heimdall-Release und halten ihn online. Du brauchst weder Programmierkenntnisse noch einen eigenen Rechner dafür.
+
+Alles aus [Premium](/de/premium) ist für jeden Server enthalten, auf dem der Bot ist. White-Label passt zu Netzwerken, Agenturen, Shops und Communitys, die überall eine einheitliche Marke wollen.
+
+<Frame>
+  ![Die Seite Whitelabel Bot mit einem laufenden Bot namens Acme Bot, seiner Serverliste und seinem Testserver](/images/White_Label_Manage.png)
+</Frame>
+
+## Der Vergleich
+
+| | Heimdall (Free oder Premium) | White-Label |
+| --- | --- | --- |
+| Bot auf deinem Server | Der gemeinsame Heimdall-Bot | Dein eigener Bot |
+| Name, Avatar und Profil | Von Heimdall | Deine |
+| Footer „Powered by Heimdall.gg“ | Bei Free sichtbar, mit Premium änderbar | Du entscheidest, für den ganzen Bot |
+| Status in der Mitgliederliste | Von Heimdall | Deiner |
+| Adresse von Dashboard, Einsprüchen und Bann-Seite | Unsere | Unsere oder deine eigene Domain |
+| Limits und Features | Free oder Premium | Wie Premium |
+| Preis pro | Server | Platz (ein Platz ist ein Server) |
+
+## Was deine Marke trägt
+
+- **Der Bot selbst.** Name, Avatar, Banner und Profil kommen aus deiner Discord-Anwendung. Ändere sie im [Discord Developer Portal](https://discord.com/developers/applications).
+- **Sein Status.** Bis zu 10 eigene Status, die sich abwechseln. Siehe [Eigener Status](#custom-status).
+- **Footer in Nachrichten.** Du kannst den Footer „Powered by Heimdall.gg“ ausschalten. Siehe [Den Footer entfernen](#remove-the-footer).
+- **Einspruchs- und Bann-Seiten.** Dein Name, Logo, Tab-Symbol und deine Farben. Siehe [Webseiten mit deiner Marke](#brand-your-web-pages).
+- **Webadressen.** Dashboard, Einspruchsseite und Bann-Seite können jeweils deine eigene Domain nutzen. Siehe [Deine eigene Domain nutzen](#use-your-own-domain).
+
+### Wo noch Heimdall steht
+
+White-Label ändert den Bot, nicht jedes Wort im Produkt. Das bleibt gleich:
+
+- Das Web-Dashboard behält das Bifröst-Logo und den Namen Heimdall, auch auf deiner eigenen Domain. Dein Team sieht das, deine Mitglieder normalerweise nicht.
+- Manche Texte des Bots nennen Heimdall. Beispiele sind Berechtigungsfehler, die dein Team sieht, und die Währung „Heimdall Coins“ in den [Economy](/de/games/economy)-Befehlen.
+
+## Was du brauchst
+
+- Ein White-Label-Abo mit einem Platz pro Server.
+- Einen Discord-Account, mit dem du die Bot-Anwendung erstellst. Das dauert ein paar Minuten und ist kostenlos.
+- **Manage Server** (Server verwalten) auf jedem Server, auf den der Bot soll.
+
+<span id="set-up-your-bot"></span>
+## Deinen Bot einrichten
+
+<Steps>
+  <Step title="Abo abschließen">
+    Wähl White-Label auf der [Preisseite](https://heimdall.gg/pricing/) und wie viele Plätze du brauchst. Nach dem Checkout öffnet sich die Einrichtung im Dashboard. Du kommst auch später dorthin: Öffne dein Profilmenü, wähl **Whitelabel Bot** und dann **Start setup**.
+  </Step>
+
+  <Step title="Deine Discord-Anwendung erstellen">
+    Öffne das [Discord Developer Portal](https://discord.com/developers/applications) und klick auf **New Application**. Gib ihr den Namen, den dein Bot haben soll, und leg den Avatar fest.
+  </Step>
+
+  <Step title="Zwei Intents einschalten">
+    Schalt im Tab **Bot** der Anwendung unter **Privileged Gateway Intents** den **Server Members Intent** und den **Message Content Intent** ein. Ohne sie kann der Bot nicht starten. Siehe [Privilegierte Intents](#privileged-intents).
+  </Step>
+
+  <Step title="Den Bot verbinden">
+    Klick im selben Tab **Bot** auf **Reset Token** und kopier das Token. Füg es in der Einrichtung ein und klick auf **Validate & provision**. Wir prüfen es bei Discord, speichern es verschlüsselt und zeigen es nie wieder an.
+  </Step>
+
+  <Step title="Auf den Start warten">
+    Der erste Start dauert meist ein bis zwei Minuten. Die Seite geht von selbst weiter, sobald dein Bot online ist.
+  </Step>
+
+  <Step title="Deine Server hinzufügen">
+    Wähl unter **Servers** einen Server. Die Einladung von Discord öffnet sich in einem neuen Tab, der Server ist dort schon ausgewählt. Schließ die Einladung dort ab. Dein Bot bleibt nur auf Servern, die auf dieser Liste stehen.
+  </Step>
+
+  <Step title="Zu deinem Bot machen">
+    Schalt den Footer aus, leg einen Status fest und gib deinen Seiten deine Marke, wie unten beschrieben. Richte danach die Features wie gewohnt im Dashboard ein.
+  </Step>
+</Steps>
+
+<Warning>
+  Das Token deines Bots ist sein Passwort. Füg es nur auf der Seite **Whitelabel Bot** ein. Wir fragen nie in einem Ticket oder einer Direktnachricht danach. Ist es in falsche Hände geraten, setz es im Developer Portal zurück und füg das neue unter **Bot token** ein.
+</Warning>
+
+Wenn du nicht weiterkommst, eröffne ein Ticket auf dem [Support-Server](https://discord.bifrost.gg).
+
+### Wenn der Server schon Heimdall nutzt
+
+Lass nicht beide Bots auf einem Server, denn dann würden beide antworten. Nutz **Move settings** neben dem Server, um Einstellungen, Tickets, Fälle, Level und Panels zu deinem Bot zu kopieren. Der Haupt-Bot von Heimdall verlässt den Server, wenn der Umzug fertig ist. Siehe [Einen Server zu White-Label oder zurück umziehen](/white-label-moves) (auf Englisch).
+
+## Plätze und Server
+
+Ein Platz gilt für einen Server. Im Dashboard heißen Plätze **slots**. Soll dein Bot auf drei Servern sein, brauchst du drei Plätze, alle in einem Abo und mit demselben Bot.
+
+- **Plätze hinzufügen:** Klick auf der Seite **Whitelabel Bot** auf **Change slots**. Du zahlst sofort für den Rest des Abrechnungszeitraums, und die Plätze sind bereit, sobald die Zahlung durch ist.
+- **Plätze entfernen:** Nutz denselben Button. Die Änderung gilt ab der nächsten Verlängerung. Sind alle Plätze belegt, entfern vorher Server von der Liste.
+- **Einen Server tauschen:** Entfern ihn von der Liste und füg einen anderen hinzu. Dein Bot verlässt den alten. Das kostet nichts extra.
+
+Bis zu 50 Plätze kannst du selbst wählen. Brauchst du mehr, eröffne ein Ticket.
+
+### Kostenloser Testserver
+
+Du bekommst außerdem einen Testserver, der keinen Platz belegt. So kannst du Änderungen ausprobieren, bevor deine Mitglieder sie sehen.
+
+- Er muss dir gehören oder dem Inhaber eines deiner bezahlten Server.
+- Er darf höchstens 30 Mitglieder haben, Bots mitgezählt.
+- Du kannst ihn einmal pro Woche gegen einen anderen Server tauschen.
+
+Erfüllt er die ersten beiden Regeln nicht mehr, warnt dich die Seite, und der Bot verlässt ihn nach 72 Stunden.
+
+## Deinem Bot deine Marke geben
+
+Diese Einstellungen findest du auf der Seite **Whitelabel Bot** in deinem Profilmenü im Dashboard. Änderungen erreichen deinen laufenden Bot wenige Augenblicke nach dem Speichern.
+
+<span id="remove-the-footer"></span>
+### Den Footer entfernen
+
+Nachrichten des Bots enden mit „Powered by Heimdall.gg“, bis du das ausschaltest. Schalt unter **Branding** die Option **Show "Powered by" footer** aus. Das gilt für jeden Server, auf dem dein Bot ist.
+
+<Frame>
+  ![Die Karte Branding mit ausgeschaltetem Powered-by-Footer und ausgefülltem Branding für die Einspruchsseiten](/images/White_Label_Branding.png)
+</Frame>
+
+Einen eigenen Footer-Text für einen Server legst du unter <DashboardLink to="settings/branding">**Settings \> Branding**</DashboardLink> fest.
+
+<span id="brand-your-web-pages"></span>
+### Webseiten mit deiner Marke
+
+Leg unter **Appeal page branding** Markennamen, Logo, Favicon, zwei Akzentfarben und einen Hintergrundstil fest. Bilder müssen `https`-Links sein. Deine [Einspruchsseiten](/de/moderation/appeals) und die Bann-Seiten für Minecraft zeigen sie anstelle unserer Marke.
+
+Soll die Bann-Seite eines Servers gar keine Marke zeigen, schalt **Show branding** unter <DashboardLink to="cases/bans-page">**Cases \> Bans Page**</DashboardLink> aus.
+
+<span id="use-your-own-domain"></span>
+### Deine eigene Domain nutzen
+
+Dashboard, Einspruchsseite und Bann-Seite haben jeweils eine eigene Adresse. Wähl für jede entweder:
+
+- **Eine Subdomain** einer Domain von uns. Gib einen Namen ein, wähl eine Domain aus der Liste und speicher.
+- **Eine eigene Domain**, zum Beispiel `bot.yourbrand.com`. Gib sie ein und leg dann bei deinem DNS-Anbieter den `CNAME`-Eintrag an, den die Seite zeigt. Sie geht von selbst live, sobald der Eintrag sichtbar ist, und mit **Recheck** wird früher erneut geprüft.
+
+Ohne beides nutzen deine Links unsere gemeinsamen Adressen.
+
+<span id="custom-status"></span>
+### Eigener Status
+
+Dein Bot kann in der Mitgliederliste einen eigenen Status zeigen und zwischen mehreren wechseln. Nutz dafür die Karte **Custom status**.
+
+- Füg bis zu 10 Status hinzu. Bei zwei oder mehr wechselt der Bot der Reihe nach durch.
+- Wähl, wie oft gewechselt wird, von alle 15 Sekunden bis einmal am Tag. Standard ist jede Minute.
+- Jeder Status hat einen Typ: **Playing** (Spielt), **Watching** (Schaut), **Listening to** (Hört), **Competing in** (Tritt an in) oder **Custom** (nur dein Text, ohne Verb davor).
+- Jeder Status kann bis zu 128 Zeichen lang sein.
+
+Zwei Platzhalter setzen Live-Zahlen ein:
+
+| Platzhalter | Zeigt |
+| --- | --- |
+| `{servers}` | Auf wie vielen Servern dein Bot ist |
+| `{members}` | Die Gesamtzahl der Mitglieder auf diesen Servern |
+
+Zum Beispiel erscheint `Watching over {members} members` als „Watching over 1,234 members“. Die Zahlen werden etwa alle 10 Minuten aktualisiert, wenn ein einzelner Status sie nutzt, und bei jedem Wechsel, wenn du mehrere hast.
+
+<Note>
+  Discord begrenzt, wie oft ein Bot seinen Status ändern kann. Deshalb ist der schnellste Wechsel alle 15 Sekunden.
+</Note>
+
+<span id="privileged-intents"></span>
+## Privilegierte Intents
+
+Bei Discord musst du zwei Einstellungen einschalten, bevor ein Bot Daten zu Mitgliedern und Nachrichten lesen kann. Öffne im [Discord Developer Portal](https://discord.com/developers/applications) deine Anwendung, geh zum Tab **Bot** und stell unter **Privileged Gateway Intents** ein:
+
+| Intent | Einstellung | Warum |
+| --- | --- | --- |
+| Server Members Intent | An | Berechtigungen, Moderation, Willkommensnachrichten, Autorollen und Rollen-Sync brauchen alle Daten zu Mitgliedern und Rollen |
+| Message Content Intent | An | Tickets, Modmail, Automod, Nachrichten-Logging und Übersetzung lesen alle den Inhalt von Nachrichten |
+| Presence Intent | Aus | Heimdall liest nie den Online-Status |
+
+Ist einer der beiden nötigen Intents aus, lehnt Discord den Login des Bots ab, und er startet nicht. Schalt ihn ein und klick dann auf **Re-provision**.
+
+Unter 10.000 Nutzern reicht es, sie einzuschalten. Sobald dein Bot 10.000 eindeutige erreichbare Nutzer hat, schickt Discord dem Account, dem die Anwendung gehört, eine Direktnachricht mit der Bitte, innerhalb von 90 Tagen eine Prüfung der Intents zu beantragen. Bis dahin funktioniert der Bot weiter, verpasst du die Frist aber, schaltet Discord die Intents ab.
+
+<Card title="Privilegierte Intents beantragen" icon="shield-check" href="https://heimdall.gg/guides/privileged-intents/">
+  Antworten zum Kopieren für jede Frage im Prüfformular von Discord, mit dem Namen deines Bots personalisiert, plus die Screenshots zum Anhängen.
+</Card>
+
+<span id="pricing"></span>
+## Preise
+
+| Abrechnung | Preis |
+| --- | --- |
+| Monatlich | 9,99 £ pro Platz |
+| Jährlich | 95,99 £ pro Platz |
+
+Die Preise enthalten die Mehrwertsteuer. Premium ist enthalten, du brauchst für diese Server also keinen eigenen Premium-Plan. [Odin AI](/de/ai/odin) ist ein separates optionales Add-on.
+
+<span id="if-you-cancel-or-a-payment-fails"></span>
+## Wenn du kündigst oder eine Zahlung fehlschlägt
+
+| Was passiert | Dein Bot |
+| --- | --- |
+| Eine Zahlung zur Verlängerung schlägt fehl | Bleibt online, während die Zahlung erneut versucht wird, bis zu 21 Tage lang |
+| Du kündigst | Bleibt bis zum Ende des bezahlten Zeitraums online und geht dann offline |
+
+Nach dem Ende eines gekündigten Abos gibt es keine zusätzlichen Tage. Die Kulanzzeit von 14 Tagen auf der [Premium-Seite](/de/premium#how-limits-are-enforced) hält einen White-Label-Bot nicht online.
+
+Wenn der Bot offline geht, wird nichts gelöscht. Schließt du mit demselben Discord-Account ein neues Abo ab, kommt dein Bot mit seinen Einstellungen und Daten zurück. Möchtest du lieber mit dem Haupt-Bot von Heimdall weitermachen, lad ihn ein und [hol deine Einstellungen zurück](/white-label-moves#bringing-settings-back-after-white-label-ends) (auf Englisch).
