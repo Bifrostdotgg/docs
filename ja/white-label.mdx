@@ -1,0 +1,209 @@
+---
+title: "White-Label"
+description: "White-Labelとは何か、メンバーに見えるもの、Heimdallの名前が残る部分、自分のBotのセットアップ方法。"
+icon: "tag"
+---
+
+import { DashboardLink } from "/snippets/dashboard-link.jsx";
+
+White-Labelは、Heimdallをあなた自身のDiscord Botとして動かすプランです。あなたの名前とアバターでDiscordにBotを作成し、その上で私たちがHeimdallを動かします。メンバーリスト、コマンド、すべてのメッセージに、あなたのBotが表示されます。HeimdallのBotはサーバーにいないため、メンバーの目に触れることはありません。
+
+ホスティングは不要です。Botの運用、Heimdallのリリースごとの更新、オンラインの維持は私たちが行います。コードを書く必要も、自分のマシンを用意する必要もありません。
+
+Botが参加しているすべてのサーバーで、[Premium](/ja/premium) のすべての機能を使えます。どこでも同じブランドで見せたいネットワーク、代理店、ストア、コミュニティに向いています。
+
+<Frame>
+  ![稼働中のAcme Bot、そのサーバーリスト、テストサーバーを表示したWhitelabel Botページ](/images/White_Label_Manage.png)
+</Frame>
+
+## 比較
+
+| | Heimdall（FreeまたはPremium） | White-Label |
+| --- | --- | --- |
+| サーバーにいるBot | 共用のHeimdall Bot | あなた自身のBot |
+| 名前、アバター、プロフィール | Heimdallのもの | あなたのもの |
+| 「Powered by Heimdall.gg」フッター | Freeでは表示、Premiumでは変更可能 | Bot全体で表示するかどうかを選べる |
+| メンバーリストのステータス | Heimdallのもの | あなたのもの |
+| ダッシュボード、異議申し立て、BANページのアドレス | 私たちのもの | 私たちのもの、または独自ドメイン |
+| 制限と機能 | FreeまたはPremium | Premiumと同じ |
+| 料金の単位 | サーバー | シート（1シートでサーバー1つ） |
+
+## あなたのブランドになるもの
+
+- **Bot本体。** 名前、アバター、バナー、プロフィールは、あなたのDiscordアプリケーションのものが使われます。変更は [Discord Developer Portal](https://discord.com/developers/applications) で行います。
+- **ステータス。** 最大10個のカスタムステータスを順番に表示できます。[カスタムステータス](#custom-status) を参照してください。
+- **メッセージのフッター。** 「Powered by Heimdall.gg」フッターをオフにできます。[フッターを消す](#remove-the-footer) を参照してください。
+- **異議申し立てページとBANページ。** あなたの名前、ロゴ、タブのアイコン、色を使えます。[Webページにブランドを付ける](#brand-your-web-pages) を参照してください。
+- **Webアドレス。** ダッシュボード、異議申し立てサイト、BANページのそれぞれで独自ドメインを使えます。[独自ドメインを使う](#use-your-own-domain) を参照してください。
+
+### Heimdallの名前が残るもの
+
+White-Labelで変わるのはBotで、製品内のすべての文言ではありません。次のものは変わりません。
+
+- Webダッシュボードには、独自ドメインでもBifröstのロゴとHeimdallの名前が残ります。これはスタッフには見えますが、通常メンバーには見えません。
+- Botの一部のテキストにはHeimdallの名前が出てきます。たとえば、スタッフに表示される権限エラーや、[エコノミー](/ja/games/economy) コマンドの通貨「Heimdall Coins」です。
+
+## 必要なもの
+
+- サーバーごとに1シートを含むWhite-Labelのサブスクリプション。
+- Botアプリケーションを作成するためのDiscordアカウント。作成は数分で終わり、無料です。
+- Botを追加する各サーバーでの **Manage Server**（サーバー管理）権限。
+
+<span id="set-up-your-bot"></span>
+## Botをセットアップする
+
+<Steps>
+  <Step title="契約する">
+    [料金ページ](https://heimdall.gg/pricing/) でWhite-Labelと必要なシート数を選びます。購入手続きが終わると、ダッシュボードでセットアップが開きます。あとから開くこともできます。プロフィールメニューを開き、**Whitelabel Bot**、**Start setup**（セットアップを開始）の順に選んでください。
+  </Step>
+
+  <Step title="Discordアプリケーションを作成する">
+    [Discord Developer Portal](https://discord.com/developers/applications) を開き、**New Application** をクリックします。Botに付けたい名前を入力し、アバターを設定します。
+  </Step>
+
+  <Step title="2つのインテントをオンにする">
+    アプリケーションの **Bot** タブの **Privileged Gateway Intents** で、**Server Members Intent** と **Message Content Intent** をオンにします。どちらかがオフだとBotは起動できません。[特権インテント](#privileged-intents) を参照してください。
+  </Step>
+
+  <Step title="Botを接続する">
+    同じ **Bot** タブで **Reset Token** をクリックし、トークンをコピーします。セットアップ画面に貼り付けて、**Validate & provision**（検証して導入）をクリックします。トークンはDiscordで確認したうえで暗号化して保存し、二度と表示しません。
+  </Step>
+
+  <Step title="起動を待つ">
+    初回の起動は通常1〜2分で終わります。Botがオンラインになると、ページは自動で次に進みます。
+  </Step>
+
+  <Step title="サーバーを追加する">
+    **Servers**（サーバー）でサーバーを選びます。そのサーバーが選択された状態で、Discordの招待が新しいタブに開きます。そこで招待を完了してください。Botは、このリストにあるサーバーにだけ残ります。
+  </Step>
+
+  <Step title="自分のBotに仕上げる">
+    以下の説明に沿って、フッターをオフにし、ステータスを設定し、ページにブランドを付けます。そのあとは、いつもどおりダッシュボードで機能を設定します。
+  </Step>
+</Steps>
+
+<Warning>
+  Botのトークンはパスワードと同じです。**Whitelabel Bot** ページ以外には貼り付けないでください。私たちがチケットやDMでトークンを尋ねることはありません。漏れてしまった場合は、Developer Portalでリセットし、新しいトークンを **Bot token** に貼り付けてください。
+</Warning>
+
+困ったときは、[サポートサーバー](https://discord.bifrost.gg) でチケットを作成してください。
+
+### すでにHeimdallを使っているサーバーの場合
+
+1つのサーバーに両方のBotを残さないでください。両方が応答してしまいます。サーバーの横にある **Move settings**（設定を移動）を使うと、設定、チケット、ケース、レベル、パネルをあなたのBotにコピーできます。移動が終わると、メインのHeimdall Botは退出します。[White-Labelとの間でサーバーを移動する](/white-label-moves)（英語）を参照してください。
+
+## シートとサーバー
+
+1シートでサーバー1つをカバーします。ダッシュボードではシートを **slots** と呼びます。3つのサーバーでBotを使うなら3シートが必要です。シートはすべて1つのサブスクリプションにまとまり、同じBotを使います。
+
+- **シートを追加するには、** **Whitelabel Bot** ページで **Change slots**（シート数を変更）をクリックします。請求期間の残りの分をその場で支払い、支払いが完了するとシートを使えます。
+- **シートを減らすには、** 同じボタンを使います。変更は次回の更新時に反映されます。すべて使用中の場合は、先にリストからサーバーを外してください。
+- **サーバーを入れ替えるには、** リストから外して別のサーバーを追加します。Botは元のサーバーから退出します。追加料金はかかりません。
+
+自分で選べるのは50シートまでです。それ以上必要な場合は、チケットを作成してください。
+
+### 無料のテストサーバー
+
+シートを使わないテストサーバーも1つ使えます。メンバーに見せる前に変更を試せます。
+
+- あなた、または有料サーバーのいずれかのオーナーが所有している必要があります。
+- メンバー数は、Botを含めて最大30人です。
+- 別のサーバーへの変更は週に1回できます。
+
+最初の2つの条件を満たさなくなると、ページに警告が表示され、72時間後にBotが退出します。
+
+## Botにブランドを付ける
+
+これらの設定は、ダッシュボードのプロフィールメニューにある **Whitelabel Bot** ページにあります。変更は保存してから数秒で稼働中のBotに反映されます。
+
+<span id="remove-the-footer"></span>
+### フッターを消す
+
+オフにするまで、Botのメッセージの最後には「Powered by Heimdall.gg」が付きます。**Branding**（ブランド）で **Show "Powered by" footer** をオフにしてください。Botが参加しているすべてのサーバーに適用されます。
+
+<Frame>
+  ![Powered byフッターをオフにし、異議申し立てページのブランドを入力したBrandingカード](/images/White_Label_Branding.png)
+</Frame>
+
+1つのサーバーに独自のフッターテキストを付けるには、<DashboardLink to="settings/branding">**Settings \> Branding**</DashboardLink>（設定 > ブランド）を使います。
+
+<span id="brand-your-web-pages"></span>
+### Webページにブランドを付ける
+
+**Appeal page branding**（異議申し立てページのブランド）で、ブランド名、ロゴ、ファビコン、2つのアクセントカラー、背景のスタイルを設定します。画像は `https` のリンクにしてください。[異議申し立てページ](/ja/moderation/appeals) とMinecraftのBANページで、私たちのブランドの代わりに使われます。
+
+サーバーのBANページにブランドを一切表示しないようにするには、<DashboardLink to="cases/bans-page">**Cases \> Bans Page**</DashboardLink>（ケース > BANページ）で **Show branding** をオフにします。
+
+<span id="use-your-own-domain"></span>
+### 独自ドメインを使う
+
+ダッシュボード、異議申し立てサイト、BANページには、それぞれ別のアドレスがあります。それぞれについて、次のどちらかを選びます。
+
+- **サブドメイン：** 私たちのドメインのサブドメインです。名前を入力し、リストからドメインを選んで保存します。
+- **独自ドメイン：** `bot.yourbrand.com` のような、あなたが所有するドメインです。入力したら、ページに表示される `CNAME` レコードをDNSプロバイダーで追加します。レコードが確認できるようになると自動で有効になり、**Recheck**（再確認）を押すとすぐに確認し直せます。
+
+どちらも設定しない場合、リンクには私たちの共用アドレスが使われます。
+
+<span id="custom-status"></span>
+### カスタムステータス
+
+Botは、メンバーリストにカスタムステータスを表示でき、複数のステータスを順番に切り替えることもできます。**Custom status**（カスタムステータス）カードで設定します。
+
+- ステータスは最大10個まで追加できます。2つ以上あると、Botは順番に切り替えて表示します。
+- 切り替えの間隔は、15秒ごとから1日1回まで選べます。デフォルトは1分ごとです。
+- 各ステータスには種類があります：**Playing**（プレイ中）、**Watching**（視聴中）、**Listening to**（再生中）、**Competing in**（参戦中）、**Custom**（カスタム。前に動詞を付けず、テキストだけを表示）。
+- 各ステータスは最大128文字です。
+
+2つのプレースホルダーで、リアルタイムの数字を入れられます。
+
+| プレースホルダー | 表示される内容 |
+| --- | --- |
+| `{servers}` | Botが参加しているサーバーの数 |
+| `{members}` | それらのサーバーの合計メンバー数 |
+
+たとえば `Watching over {members} members` は「Watching over 1,234 members」と表示されます。数字は、ステータスが1つだけの場合は約10分ごとに、複数ある場合はBotが切り替えるたびに更新されます。
+
+<Note>
+  DiscordはBotがステータスを変更できる頻度を制限しているため、最も速い切り替え間隔は15秒になっています。
+</Note>
+
+<span id="privileged-intents"></span>
+## 特権インテント
+
+Botがメンバーとメッセージのデータを読み取るには、Discordで2つの設定をオンにする必要があります。[Discord Developer Portal](https://discord.com/developers/applications) でアプリケーションを開き、**Bot** タブの **Privileged Gateway Intents** で次のように設定します。
+
+| インテント | 設定 | 理由 |
+| --- | --- | --- |
+| Server Members Intent | オン | 権限、モデレーション、ウェルカムメッセージ、自動ロール、ロール同期のすべてに、メンバーとロールのデータが必要です |
+| Message Content Intent | オン | チケット、Modmail、automod、メッセージのログ、翻訳のすべてが、メッセージの内容を読み取ります |
+| Presence Intent | オフ | Heimdallがプレゼンスを読み取ることはありません |
+
+必要なインテントのどちらかがオフだと、DiscordはBotのログインを拒否し、Botは起動しません。オンにしてから、**Re-provision**（再導入）をクリックしてください。
+
+ユーザー数が10,000人未満なら、オンにするだけで十分です。Botが到達可能なユニークユーザー数が10,000人に達すると、Discordがアプリケーションを所有するアカウントにDMを送り、90日以内にインテントの審査を申請するよう求めます。それまでBotは動き続けますが、期限を過ぎるとDiscordがインテントをオフにします。
+
+<Card title="特権インテントを申請する" icon="shield-check" href="https://heimdall.gg/guides/privileged-intents/">
+  Discordのインテント審査フォームのすべての質問に対する、Botの名前入りのコピー＆ペースト用の回答と、添付するスクリーンショット。
+</Card>
+
+<span id="pricing"></span>
+## 料金
+
+| 支払い | 価格 |
+| --- | --- |
+| 月払い | 1シートあたり£9.99 |
+| 年払い | 1シートあたり£95.99 |
+
+価格はVAT込みです。Premiumが含まれているので、これらのサーバーに別途Premiumプランを契約する必要はありません。[Odin AI](/ja/ai/odin) は別料金のオプションのアドオンです。
+
+<span id="if-you-cancel-or-a-payment-fails"></span>
+## 解約した場合や支払いに失敗した場合
+
+| 起きたこと | Botの状態 |
+| --- | --- |
+| 更新の支払いに失敗した | 支払いが再試行されている間、最長21日間はオンラインのまま |
+| 解約した | 支払い済みの期間が終わるまでオンラインで、その後オフラインになる |
+
+解約したサブスクリプションが終わったあとに、追加の日数はありません。[Premiumページ](/ja/premium#how-limits-are-enforced) にある14日間の猶予期間は、White-LabelのBotをオンラインに保つものではありません。
+
+Botがオフラインになっても、何も削除されません。同じDiscordアカウントで再契約すると、設定とデータはそのままでBotが戻ってきます。メインのHeimdall Botで続けたい場合は、そのBotを招待して [設定を戻してください](/white-label-moves#bringing-settings-back-after-white-label-ends)（英語）。

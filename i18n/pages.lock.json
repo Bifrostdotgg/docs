@@ -42,7 +42,7 @@
     "moderation/overview": "99eb1a45ee9fc3f7",
     "moderation/stickies": "f9a46dc1356b4adf",
     "permissions": "5a610ea903df2b7a",
-    "premium": "44bc2467d686e6e6",
+    "premium": "a806f8a3fa582484",
     "settings": "af4334edc0b1a33a",
     "support/analytics": "63976a9ba0606ab5",
     "support/applications": "554197050e7ea0bb",
@@ -58,7 +58,8 @@
     "utilities/selfmute": "3653ea9dc6050b80",
     "voice/temp-channels": "e545cc88e6f55bb9",
     "voice/transcription": "690b2715aeee4157",
-    "voice/waiting-room": "97cab58b0fc46cfd"
+    "voice/waiting-room": "97cab58b0fc46cfd",
+    "white-label": "d55022778cdcaf67"
   },
   "es": {
     "adding-to-server": "f01eca4b5b2ecc14",
@@ -103,7 +104,7 @@
     "moderation/overview": "99eb1a45ee9fc3f7",
     "moderation/stickies": "f9a46dc1356b4adf",
     "permissions": "5a610ea903df2b7a",
-    "premium": "44bc2467d686e6e6",
+    "premium": "a806f8a3fa582484",
     "settings": "af4334edc0b1a33a",
     "support/analytics": "63976a9ba0606ab5",
     "support/applications": "554197050e7ea0bb",
@@ -119,7 +120,8 @@
     "utilities/selfmute": "3653ea9dc6050b80",
     "voice/temp-channels": "e545cc88e6f55bb9",
     "voice/transcription": "690b2715aeee4157",
-    "voice/waiting-room": "97cab58b0fc46cfd"
+    "voice/waiting-room": "97cab58b0fc46cfd",
+    "white-label": "d55022778cdcaf67"
   },
   "fr": {
     "adding-to-server": "f01eca4b5b2ecc14",
@@ -164,7 +166,7 @@
     "moderation/overview": "99eb1a45ee9fc3f7",
     "moderation/stickies": "f9a46dc1356b4adf",
     "permissions": "5a610ea903df2b7a",
-    "premium": "44bc2467d686e6e6",
+    "premium": "a806f8a3fa582484",
     "settings": "af4334edc0b1a33a",
     "support/analytics": "63976a9ba0606ab5",
     "support/applications": "554197050e7ea0bb",
@@ -180,7 +182,8 @@
     "utilities/selfmute": "3653ea9dc6050b80",
     "voice/temp-channels": "e545cc88e6f55bb9",
     "voice/transcription": "690b2715aeee4157",
-    "voice/waiting-room": "97cab58b0fc46cfd"
+    "voice/waiting-room": "97cab58b0fc46cfd",
+    "white-label": "d55022778cdcaf67"
   },
   "ja": {
     "adding-to-server": "f01eca4b5b2ecc14",
@@ -225,7 +228,7 @@
     "moderation/overview": "99eb1a45ee9fc3f7",
     "moderation/stickies": "f9a46dc1356b4adf",
     "permissions": "5a610ea903df2b7a",
-    "premium": "44bc2467d686e6e6",
+    "premium": "a806f8a3fa582484",
     "settings": "af4334edc0b1a33a",
     "support/analytics": "63976a9ba0606ab5",
     "support/applications": "554197050e7ea0bb",
@@ -241,7 +244,8 @@
     "utilities/selfmute": "3653ea9dc6050b80",
     "voice/temp-channels": "e545cc88e6f55bb9",
     "voice/transcription": "690b2715aeee4157",
-    "voice/waiting-room": "97cab58b0fc46cfd"
+    "voice/waiting-room": "97cab58b0fc46cfd",
+    "white-label": "d55022778cdcaf67"
   },
   "pt-BR": {
     "adding-to-server": "f01eca4b5b2ecc14",
@@ -286,7 +290,7 @@
     "moderation/overview": "99eb1a45ee9fc3f7",
     "moderation/stickies": "f9a46dc1356b4adf",
     "permissions": "5a610ea903df2b7a",
-    "premium": "44bc2467d686e6e6",
+    "premium": "a806f8a3fa582484",
     "settings": "af4334edc0b1a33a",
     "support/analytics": "63976a9ba0606ab5",
     "support/applications": "554197050e7ea0bb",
@@ -302,6 +306,7 @@
     "utilities/selfmute": "3653ea9dc6050b80",
     "voice/temp-channels": "e545cc88e6f55bb9",
     "voice/transcription": "690b2715aeee4157",
-    "voice/waiting-room": "97cab58b0fc46cfd"
+    "voice/waiting-room": "97cab58b0fc46cfd",
+    "white-label": "d55022778cdcaf67"
   }
 }

@@ -1,14 +1,16 @@
 ---
-title: "Premium et White-Label"
-description: "Ce que Heimdall Premium et White-Label débloquent, les limites qu’ils lèvent, les tarifs et comment passer à une offre payante."
+title: "Premium"
+description: "Ce que Heimdall Premium débloque, les limites qu’il lève, les tarifs et comment passer à cette offre."
 icon: "crown"
 ---
 
 import { DashboardLink } from "/snippets/dashboard-link.jsx";
 
-Heimdall est gratuit pour un serveur Discord de n’importe quelle taille, sans limite de membres. Chaque plugin principal est inclus dans l’offre gratuite, avec des limites assez généreuses pour faire tourner toute une communauté. Premium lève ces limites et débloque un ensemble de fonctionnalités avancées. White-Label ajoute ta propre marque par-dessus.
+Heimdall est gratuit pour un serveur Discord de n’importe quelle taille, sans limite de membres. Chaque plugin principal est inclus dans l’offre gratuite, avec des limites assez généreuses pour faire tourner toute une communauté. Premium lève ces limites et débloque un ensemble de fonctionnalités avancées.
 
-Si tu compares les offres, la [page des tarifs](https://bifrost.gg/heimdall/pricing) propose un comparatif complet côte à côte.
+Tu veux que le bot tourne sous ton propre nom et ton avatar ? C’est [White-Label](/fr/white-label), qui inclut tout ce qu’il y a dans Premium.
+
+Si tu compares les offres, la [page des tarifs](https://heimdall.gg/pricing/) propose un comparatif complet côte à côte.
 
 ## Ce que Premium débloque
 
@@ -76,76 +78,28 @@ Elles sont désactivées dans l’offre gratuite et deviennent disponibles avec 
 
 ## White-Label
 
-White-Label est l’offre la plus haute. Elle inclut tout ce qu’il y a dans Premium, puis fait du bot le tien :
-
-- Retire toutes les marques Heimdall et Bifröst des messages et des embeds du bot
-- Tourne sous ta propre identité de bot, avec son nom, son avatar et son token
-- Pensé pour les réseaux, les agences et les communautés avec leur propre marque
-
-White-Label est vendu par siège. Un siège couvre un serveur en marque blanche. Si tu fais tourner des bots en marque blanche sur trois serveurs, cela fait trois sièges, et tu peux ajouter ou retirer des sièges à tout moment.
-
-<Note>
-  White-Label tourne sur ta propre application de bot, donc sa mise en place demande de fournir le token du bot. Ouvre un ticket sur le [serveur de support](https://discord.bifrost.gg) si tu veux un coup de main pour la configuration.
-</Note>
-
-### Intents privilégiés
-
-Ton application de bot doit avoir deux intents de gateway privilégiés activés avant que Heimdall puisse la faire tourner. Dans le [Discord Developer Portal](https://discord.com/developers/applications), ouvre ton application, va dans l’onglet **Bot** et, sous **Privileged Gateway Intents**, règle :
-
-| Intent | Réglage | Pourquoi |
-| --- | --- | --- |
-| Server Members Intent | Activé | Les permissions, la modération, les messages de bienvenue, les rôles automatiques et la synchronisation des rôles ont tous besoin des données des membres et des rôles |
-| Message Content Intent | Activé | Les tickets, le modmail, l’automod, les journaux de messages et la traduction lisent tous le contenu des messages |
-| Presence Intent | Désactivé | Heimdall ne lit jamais la présence |
-
-Si l’un des intents requis est désactivé, Discord refuse la connexion du bot et il ne démarre pas. Active-le, puis relance la mise en place.
-
-En dessous de 10 000 utilisateurs, activer les intents suffit. Une fois que ton bot atteint 10 000 utilisateurs uniques joignables, Discord envoie un MP au compte propriétaire de l’application pour te demander de faire une demande de vérification des intents, avec une échéance à 90 jours. Le bot continue de fonctionner jusque-là, mais si tu rates l’échéance, Discord désactive les intents.
-
-<Card title="Demander les intents privilégiés" icon="shield-check" href="https://bifrost.gg/heimdall/guides/privileged-intents">
-  Des réponses à copier-coller pour chaque question du formulaire de vérification des intents de Discord, personnalisées avec le nom de ton bot, plus les captures d’écran à joindre.
-</Card>
-
-### Statut personnalisé
-
-Ton bot en marque blanche peut afficher un statut personnalisé dans la liste des membres, et en faire défiler plusieurs. Pour le définir, ouvre le menu de ton profil sur le tableau de bord, choisis **Whitelabel Bot** et trouve la carte **Custom status**. Les changements arrivent sur ton bot en ligne quelques instants après l’enregistrement.
-
-- Ajoute jusqu’à 10 statuts. Avec deux ou plus, le bot les fait défiler dans l’ordre.
-- Choisis la fréquence de rotation, de toutes les 15 secondes à une fois par jour. Par défaut, c’est toutes les minutes.
-- Chaque statut a un type : **Playing**, **Watching**, **Listening to**, **Competing in** ou **Custom** (ton texte seul, sans verbe devant).
-- Chaque statut peut faire jusqu’à 128 caractères.
-
-Deux variables affichent des chiffres en direct :
-
-| Variable | Affiche |
-| --- | --- |
-| `{servers}` | Le nombre de serveurs où se trouve ton bot |
-| `{members}` | Le nombre total de membres sur ces serveurs |
-
-Par exemple, `Watching over {members} members` s’affiche comme « Watching over 1,234 members ». Les chiffres se mettent à jour environ toutes les 10 minutes quand un seul statut les utilise, et à chaque rotation du bot quand tu en as plusieurs.
-
-<Note>
-  Discord limite la fréquence à laquelle un bot peut changer de statut, c’est pourquoi la rotation la plus rapide est de 15 secondes.
-</Note>
+[White-Label](/fr/white-label) inclut tout ce qui est sur cette page et fait tourner Heimdall comme ton propre bot Discord, avec ton nom et ton avatar. Il a [sa propre page](/fr/white-label), qui explique ce que c’est, comment fonctionnent les sièges et comment le mettre en place.
 
 ## Tarifs
 
 | Offre | Mensuel | Annuel |
 | --- | --- | --- |
 | Premium | 5,99 £/mois | 57,99 £/an |
-| White-Label | 9,99 £/mois par siège | 95,99 £/an par siège |
 
-La facturation annuelle fait économiser environ 20 % par rapport au mensuel, et tous les prix sont TTC. Odin AI est un module optionnel séparé, facturé à part. Consulte [Odin AI](/fr/ai/odin) pour ses tarifs.
+La facturation annuelle fait économiser environ 20 % par rapport au mensuel, et tous les prix sont TTC. Odin AI est un module optionnel séparé, facturé à part. Consulte [Odin AI](/fr/ai/odin) pour ses tarifs, et [White-Label](/fr/white-label#pricing) pour le prix par siège.
 
 <Note>
   Tu étais déjà abonné avant le lancement des tarifs fixes ? Ton offre et ton prix actuels ne changent pas. Les anciennes offres continuent de fonctionner exactement comme avant, et rien n’est migré ni refacturé.
 </Note>
 
+<span id="how-limits-are-enforced"></span>
 ## Comment les limites sont appliquées
 
 Les limites sont vérifiées quand tu crées ou modifies la configuration, jamais pendant que le bot tourne. Tu ne rencontres une limite qu’au moment d’ajouter quelque chose de nouveau, donc les tickets en cours, l’automod et tout le reste continuent de fonctionner quelle que soit ton offre.
 
-Si tu quittes une offre payante, rien n’est supprimé.
+Si le paiement d’un renouvellement échoue, tu gardes Premium pendant les nouvelles tentatives de paiement, jusqu’à 21 jours.
+
+Si tu résilies ou quittes Premium, rien n’est supprimé. Un [bot White-Label](/fr/white-label#if-you-cancel-or-a-payment-fails) fonctionne autrement, car c’est le bot lui-même qui s’arrête.
 
 <Steps>
   <Step title="Fin de la période de facturation">
@@ -174,8 +128,8 @@ Les fonctionnalités de sécurité comme la modération, l’automod et les appe
     Connecte-toi sur [bot.bifrost.gg](https://bot.bifrost.gg) et sélectionne ton serveur.
   </Step>
 
-  <Step title="Va dans Billing">
-    Ouvre l’espace **Billing** et choisis **Premium** ou **White-Label**, en facturation mensuelle ou annuelle.
+  <Step title="Choisis Premium">
+    Clique sur ton nom en bas de la barre latérale, puis sur **Upgrade**. Choisis la facturation mensuelle ou annuelle.
   </Step>
 
   <Step title="Finalise le paiement">
@@ -183,4 +137,4 @@ Les fonctionnalités de sécurité comme la modération, l’automod et les appe
   </Step>
 </Steps>
 
-Tu peux aussi commencer depuis la [page des tarifs](https://bifrost.gg/heimdall/pricing).
+Tu peux aussi commencer depuis la [page des tarifs](https://heimdall.gg/pricing/). Si tu préfères White-Label, consulte [Mets ton bot en place](/fr/white-label#set-up-your-bot).

@@ -1,14 +1,16 @@
 ---
-title: "Premium und White-Label"
-description: "Was Heimdall Premium und White-Label freischalten, welche Limits sie aufheben, was sie kosten und wie du upgradest."
+title: "Premium"
+description: "Was Heimdall Premium freischaltet, welche Limits es aufhebt, was es kostet und wie du upgradest."
 icon: "crown"
 ---
 
 import { DashboardLink } from "/snippets/dashboard-link.jsx";
 
-Heimdall ist kostenlos für Discord-Server jeder Größe, ohne Mitgliederlimit. Jedes Kern-Plugin ist im Free-Plan enthalten, mit Limits, die großzügig genug sind, um eine ganze Community zu betreiben. Premium hebt diese Limits auf und schaltet eine Reihe von Profi-Features frei. White-Label setzt dein eigenes Branding obendrauf.
+Heimdall ist kostenlos für Discord-Server jeder Größe, ohne Mitgliederlimit. Jedes Kern-Plugin ist im Free-Plan enthalten, mit Limits, die großzügig genug sind, um eine ganze Community zu betreiben. Premium hebt diese Limits auf und schaltet eine Reihe von Profi-Features frei.
 
-Wenn du Pläne vergleichst, findest du auf der [Preisseite](https://bifrost.gg/heimdall/pricing) eine vollständige Gegenüberstellung.
+Soll der Bot unter deinem eigenen Namen und Avatar laufen? Das ist [White-Label](/de/white-label), das alles aus Premium enthält.
+
+Wenn du Pläne vergleichst, findest du auf der [Preisseite](https://heimdall.gg/pricing/) eine vollständige Gegenüberstellung.
 
 ## Was Premium freischaltet
 
@@ -76,76 +78,28 @@ Diese sind im Free-Plan ausgeschaltet und stehen mit Premium zur Verfügung.
 
 ## White-Label
 
-White-Label ist der höchste Tarif. Er enthält alles aus Premium und macht den Bot dann zu deinem:
-
-- Entfernt jedes Heimdall- und Bifröst-Branding aus Nachrichten und Embeds des Bots
-- Läuft unter deiner eigenen Bot-Identität, mit deren Namen, Avatar und Token
-- Gemacht für Netzwerke, Agenturen und Communitys mit eigener Marke
-
-White-Label wird pro Platz lizenziert. Ein Platz gilt für einen White-Label-Server. Betreibst du White-Label-Bots auf drei Servern, sind das drei Plätze, und du kannst jederzeit Plätze hinzufügen oder entfernen.
-
-<Note>
-  White-Label läuft über deine eigene Bot-Anwendung, für die Bereitstellung brauchst du also das Token des Bots. Eröffne ein Ticket auf dem [Support-Server](https://discord.bifrost.gg), wenn du Hilfe bei der Einrichtung möchtest.
-</Note>
-
-### Privilegierte Intents
-
-Deine Bot-Anwendung braucht zwei eingeschaltete privilegierte Gateway-Intents, bevor Heimdall sie betreiben kann. Öffne im [Discord Developer Portal](https://discord.com/developers/applications) deine Anwendung, geh zum Tab **Bot** und stell unter **Privileged Gateway Intents** ein:
-
-| Intent | Einstellung | Warum |
-| --- | --- | --- |
-| Server Members Intent | An | Berechtigungen, Moderation, Willkommensnachrichten, Autorollen und Rollen-Sync brauchen alle Daten zu Mitgliedern und Rollen |
-| Message Content Intent | An | Tickets, Modmail, Automod, Nachrichten-Logging und Übersetzung lesen alle den Inhalt von Nachrichten |
-| Presence Intent | Aus | Heimdall liest nie den Online-Status |
-
-Ist einer der beiden nötigen Intents aus, lehnt Discord den Login des Bots ab, und er startet nicht. Schalt ihn ein und stell den Bot dann erneut bereit.
-
-Unter 10.000 Nutzern reicht es, die Intents einzuschalten. Sobald dein Bot 10.000 eindeutige erreichbare Nutzer hat, schickt Discord dem Account, dem die Anwendung gehört, eine DM mit der Bitte, eine Prüfung der Intents zu beantragen, mit einer Frist von 90 Tagen. Bis dahin funktioniert der Bot weiter, verpasst du die Frist aber, schaltet Discord die Intents ab.
-
-<Card title="Privilegierte Intents beantragen" icon="shield-check" href="https://bifrost.gg/heimdall/guides/privileged-intents">
-  Antworten zum Kopieren für jede Frage im Prüfformular von Discord, mit dem Namen deines Bots personalisiert, plus die Screenshots zum Anhängen.
-</Card>
-
-### Eigener Status
-
-Dein White-Label-Bot kann in der Mitgliederliste einen eigenen Status zeigen und zwischen mehreren wechseln. Um ihn festzulegen, öffne im Dashboard dein Profilmenü, wähl **Whitelabel Bot** und such die Karte **Custom status**. Änderungen erreichen deinen laufenden Bot wenige Augenblicke nach dem Speichern.
-
-- Füg bis zu 10 Status hinzu. Bei zwei oder mehr wechselt der Bot der Reihe nach durch.
-- Wähl, wie oft gewechselt wird, von alle 15 Sekunden bis einmal am Tag. Standard ist jede Minute.
-- Jeder Status hat einen Typ: **Playing** (Spielt), **Watching** (Schaut), **Listening to** (Hört), **Competing in** (Tritt an in) oder **Custom** (nur dein Text, ohne Verb davor).
-- Jeder Status kann bis zu 128 Zeichen lang sein.
-
-Zwei Platzhalter setzen Live-Zahlen ein:
-
-| Platzhalter | Zeigt |
-| --- | --- |
-| `{servers}` | Auf wie vielen Servern dein Bot ist |
-| `{members}` | Die Gesamtzahl der Mitglieder auf diesen Servern |
-
-Zum Beispiel erscheint `Watching over {members} members` als „Watching over 1,234 members“. Die Zahlen werden etwa alle 10 Minuten aktualisiert, wenn ein einzelner Status sie nutzt, und bei jedem Wechsel, wenn du mehrere hast.
-
-<Note>
-  Discord begrenzt, wie oft ein Bot seinen Status ändern kann. Deshalb ist der schnellste Wechsel alle 15 Sekunden.
-</Note>
+[White-Label](/de/white-label) enthält alles auf dieser Seite und betreibt Heimdall als deinen eigenen Discord-Bot, mit deinem Namen und Avatar. Auf [einer eigenen Seite](/de/white-label) steht, was es ist, wie Plätze funktionieren und wie du es einrichtest.
 
 ## Preise
 
 | Plan | Monatlich | Jährlich |
 | --- | --- | --- |
 | Premium | 5,99 £/Monat | 57,99 £/Jahr |
-| White-Label | 9,99 £/Monat pro Platz | 95,99 £/Jahr pro Platz |
 
-Mit jährlicher Abrechnung sparst du rund 20 % gegenüber monatlich, und alle Preise enthalten die Mehrwertsteuer. Odin AI ist ein separates optionales Add-on mit eigener Abrechnung. Die Preise dafür stehen unter [Odin AI](/de/ai/odin).
+Mit jährlicher Abrechnung sparst du rund 20 % gegenüber monatlich, und alle Preise enthalten die Mehrwertsteuer. Odin AI ist ein separates optionales Add-on mit eigener Abrechnung. Die Preise dafür stehen unter [Odin AI](/de/ai/odin), der Preis pro Platz unter [White-Label](/de/white-label#pricing).
 
 <Note>
   Du hattest schon vor der Einführung der Pauschalpreise ein Abo? Dein bestehender Plan und Preis bleiben unverändert. Alte Pläne funktionieren genau wie bisher, und nichts wird umgestellt oder neu abgerechnet.
 </Note>
 
+<span id="how-limits-are-enforced"></span>
 ## Wie Limits durchgesetzt werden
 
 Limits werden geprüft, wenn du eine Konfiguration erstellst oder bearbeitest, nie während der Bot läuft. Auf ein Limit triffst du also nur, wenn du etwas Neues hinzufügst. Laufende Tickets, Automod und alles andere funktionieren unabhängig von deinem Plan weiter.
 
-Wechselst du von einem bezahlten Plan zurück, wird nichts gelöscht.
+Schlägt eine Zahlung zur Verlängerung fehl, behältst du Premium, während die Zahlung erneut versucht wird, bis zu 21 Tage lang.
+
+Kündigst du Premium oder wechselst du zurück, wird nichts gelöscht. Bei einem [White-Label-Bot](/de/white-label#if-you-cancel-or-a-payment-fails) ist das anders, weil dort der Bot selbst stoppt.
 
 <Steps>
   <Step title="Der Abrechnungszeitraum endet">
@@ -174,8 +128,8 @@ Sicherheits-Features wie Moderation, Automod und Einsprüche bekommen eine verl�
     Melde dich unter [bot.bifrost.gg](https://bot.bifrost.gg) an und wähl deinen Server.
   </Step>
 
-  <Step title="Zu Billing gehen">
-    Öffne den Bereich **Billing** und wähl **Premium** oder **White-Label**, mit monatlicher oder jährlicher Abrechnung.
+  <Step title="Premium wählen">
+    Klick unten in der Seitenleiste auf deinen Namen und dann auf **Upgrade**. Wähl monatliche oder jährliche Abrechnung.
   </Step>
 
   <Step title="Den Checkout abschließen">
@@ -183,4 +137,4 @@ Sicherheits-Features wie Moderation, Automod und Einsprüche bekommen eine verl�
   </Step>
 </Steps>
 
-Du kannst auch auf der [Preisseite](https://bifrost.gg/heimdall/pricing) anfangen.
+Du kannst auch auf der [Preisseite](https://heimdall.gg/pricing/) anfangen. Möchtest du stattdessen White-Label, lies [Deinen Bot einrichten](/de/white-label#set-up-your-bot).
