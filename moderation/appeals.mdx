@@ -42,6 +42,8 @@ How a banned member gets the link by DM depends on how they were banned:
 - **Outside Heimdall** (Discord itself, or another bot): while appeals are enabled, Heimdall sends a separate ban notification DM with the link.
 - **Automatically** (leave-bans, escalation, automod): no DM is sent, so share the link yourself if you want them to appeal.
 
+On a [Garry's Mod server](/integrations/garrys-mod#appeals), the ban message in the game can show the link once one of your forms is for **Garry's Mod ban**.
+
 Both DMs can be reworded under <DashboardLink to="settings/messages">**Settings \> Messages**</DashboardLink>, as **Punishment DM** and **Ban notification DM**.
 
 ## Reviewing appeals in the dashboard
@@ -62,7 +64,7 @@ From the review panel you can:
 
 Each appeal is linked to the [case](/moderation/cases) it is about, and the review panel shows that case's number with a link to it. The link in an in-game ban screen and on each row of your bans page names the case. An appeal without one is matched to the member's open ban or mute, and is only ever linked to a case about the member appealing or an account linked to them.
 
-Approving the appeal lifts that case on the platform it came from: an unban or an unmute on Discord, or a revoke on Minecraft. The case shows the appeal and its outcome on its timeline. If the lift fails, for example because the bot is missing a permission, the case stays active and the appeal is still recorded on it.
+Approving the appeal lifts that case on the platform it came from: an unban or an unmute on Discord, a revoke on Minecraft, or an unban on Garry's Mod. The case shows the appeal and its outcome on its timeline. If the lift fails, for example because the bot is missing a permission, the case stays active and the appeal is still recorded on it.
 
 ## Appeal form via command
 

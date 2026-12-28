@@ -1,6 +1,6 @@
 ---
 title: "Cases"
-description: "One numbered record for every moderation action, on Discord and Minecraft."
+description: "One numbered record for every moderation action, on Discord, Minecraft and Garry's Mod."
 icon: "folder-open"
 ---
 
@@ -14,6 +14,7 @@ Cases is a record, not a new way to punish. You still ban with `/ban`, `/mc-puni
 
 - Bans, kicks, mutes, warnings and channel bans done through Heimdall, by staff or by automod.
 - Bans, kicks and timeouts done in Discord's own menus or by another bot. They are credited to whoever did them, which Heimdall reads from the audit log, so the bot needs the **View Audit Log** permission.
+- Garry's Mod bans, kicks, warnings and mutes, from the dashboard or `/gmod`. Bans given in ULX or FAdmin are included once you [keep both lists the same](/integrations/garrys-mod#one-ban-list-with-ulx-or-fadmin).
 - Minecraft bans, IP bans, mutes, warnings and kicks, from the dashboard, `/mc-punish` or in game, and every Minecraft offense.
 
 An unban, an unmute or a revoke is not a new case. It ends the case it lifts, which then reads as revoked. A ban that runs its length reads as expired, and one replaced by a newer ban reads as superseded.
@@ -44,7 +45,7 @@ Staff with `heimdall.admin` can add a note with `/hd case note <number> <text>`.
 
 ## Lifting a case
 
-The **Unban**, **Unmute** and **Revoke** buttons on a case lift it through the same path as the platform's own command, so they ask for the same permission: `moderation.enforcement.ban` to unban on Discord, `minecraft.punishments.revoke` to revoke on Minecraft. A warning has nothing to lift, so it is pardoned instead and its points stop counting.
+The **Unban**, **Unmute** and **Revoke** buttons on a case lift it through the same path as the platform's own command, so they ask for the same permission: `moderation.enforcement.ban` to unban on Discord, `minecraft.punishments.revoke` to revoke on Minecraft, `gmod.revoke_punishments` to lift a ban or mute on Garry's Mod. A warning has nothing to lift, so it is pardoned instead and its points stop counting.
 
 ## Removing a case
 
@@ -68,11 +69,11 @@ Administrators can always remove cases. Any role that has the whole **Cases** pe
 
 When a banned or muted member appeals, the appeal is linked to their case. The link in an in-game ban screen and on each bans page row names the case, and an appeal without one is matched to the member's open ban or mute. An appeal is only ever linked to a case about the person appealing, or about an account linked to them, so a member cannot attach their appeal to somebody else's case.
 
-The case shows the appeal and its outcome, and the appeal in <DashboardLink to="appeals/submissions">**Appeals \> Submissions**</DashboardLink> links to its case. Accepting it lifts the case on the platform it came from: a Discord unban or unmute, or a Minecraft revoke.
+The case shows the appeal and its outcome, and the appeal in <DashboardLink to="appeals/submissions">**Appeals \> Submissions**</DashboardLink> links to its case. Accepting it lifts the case on the platform it came from: a Discord unban or unmute, a Minecraft revoke, or a Garry's Mod unban.
 
 ## Public bans page
 
-<DashboardLink to="cases/bans-page">**Cases \> Bans page**</DashboardLink> publishes a list of bans and mutes on your bans site, Discord and Minecraft together, each with its case number. You choose who sees what, in tiers:
+<DashboardLink to="cases/bans-page">**Cases \> Bans page**</DashboardLink> publishes a list of bans and mutes on your bans site, Discord, Minecraft and Garry's Mod together, each with its case number. You choose who sees what, in tiers:
 
 | Tier | Who it is |
 | --- | --- |
@@ -81,7 +82,7 @@ The case shows the appeal and its outcome, and the appeal in <DashboardLink to="
 | Members | Members of your server |
 | Role tiers | Members holding one of the roles you pick, up to five tiers |
 
-Each tier sees everything the tiers above it see, plus what you tick for it, so no tier can see less than the public. For each tier you can tick Minecraft bans, Minecraft IP bans, Minecraft mutes, Discord bans, reasons, who issued each entry, and expired entries. Hidden punishments are never listed, except to signed-in staff who can already see hidden cases.
+Each tier sees everything the tiers above it see, plus what you tick for it, so no tier can see less than the public. For each tier you can tick Minecraft bans, Minecraft IP bans, Minecraft mutes, Garry's Mod bans, Garry's Mod mutes, Discord bans, reasons, who issued each entry, and expired entries. Hidden punishments are never listed, except to signed-in staff who can already see hidden cases.
 
 Discord bans are off for every tier until you turn them on, and <DashboardLink to="cases/bans-page">**Cases \> Bans page**</DashboardLink> warns you when they would reach anyone outside your server. A Minecraft ban list is a community norm; a public list of Discord accounts with ban reasons is personal information about real people.
 
@@ -101,6 +102,7 @@ Reading is split by platform, because Minecraft staff are often not Discord mode
 | --- | --- |
 | Reading Discord cases | `cases.view_discord` |
 | Reading Minecraft cases | `cases.view_minecraft` |
+| Reading Garry's Mod cases | `cases.view_gmod` |
 | Seeing hidden cases, on the platforms you can read | `cases.view_hidden` |
 | Adding notes | `cases.comment` |
 | Adding and removing evidence | `cases.manage_evidence` |

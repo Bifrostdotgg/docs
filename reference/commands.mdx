@@ -13,7 +13,7 @@ Commands marked **opt in** are only registered in servers that have enabled the 
 They are genuinely absent until then rather than hidden, so do not expect to see them
 before switching the feature on.
 
-Heimdall registers **70 commands** with **288 subcommands** across
+Heimdall registers **70 commands** with **294 subcommands** across
 **39 features**.
 
 ## Affiliate
@@ -201,6 +201,7 @@ Permission keys, which must be copied exactly
 - `cases.remove` (Remove Cases)
 - `cases.search_bans_page_reasons` (Search Reasons on Bans Page)
 - `cases.view_discord` (View Discord Cases)
+- `cases.view_gmod` (View Garry's Mod Cases)
 - `cases.view_hidden` (View Hidden Cases)
 - `cases.view_minecraft` (View Minecraft Cases)
 
@@ -438,22 +439,32 @@ Garry's Mod servers
 
 | Subcommand |
 | --- |
+| `/gmod ban` |
 | `/gmod data` |
+| `/gmod kick` |
 | `/gmod link` |
+| `/gmod mute` |
 | `/gmod status` |
+| `/gmod unban` |
 | `/gmod unlink` |
+| `/gmod unmute` |
+| `/gmod warn` |
 
 Permission keys, which must be copied exactly
 ([full reference](/docs/reference/permission-keys)):
 
+- `gmod.issue_punishments` (Punish Players)
 - `gmod.manage_accounts` (Manage Linked Accounts)
 - `gmod.manage_chat` (Manage Chat Channels)
 - `gmod.manage_events` (Manage Event Messages)
 - `gmod.manage_role_sync` (Manage Role Sync)
 - `gmod.manage_servers` (Manage Servers)
 - `gmod.manage_status` (Manage Status Cards)
+- `gmod.revoke_punishments` (Lift Bans & Mutes)
+- `gmod.use_console` (Send Console Commands)
 - `gmod.use_linking` (Link Steam Account)
 - `gmod.view_data` (View Player Data)
+- `gmod.view_punishments` (View Punishments)
 - `gmod.view_status` (View Servers)
 
 ## Goals
