@@ -1,12 +1,12 @@
 ---
 title: "Garry's Mod Integration"
-description: "Sharing chat between Discord and a Garry's Mod server, showing who is playing, linking Steam accounts, syncing roles with in-game groups, and showing data from other addons."
+description: "Chat, status cards, Steam account linking, role sync, bans and appeals, joining rules, console commands and addon data for your Garry's Mod servers."
 icon: "gamepad"
 ---
 
 import { DashboardLink } from "/snippets/dashboard-link.jsx";
 
-The Garry's Mod integration connects your Discord server to one or more Garry's Mod servers through an addon. Chat goes both ways, with each player's Steam name and avatar in Discord. Status cards show the map and who is playing. Members can link their Steam account, so their Discord roles and in-game groups follow each other. Other addons on the server, such as an inventory or an unboxing addon, can share their data with Discord too.
+The Garry's Mod integration connects your Discord server to one or more Garry's Mod servers through an addon. Chat goes both ways, with each player's Steam name and avatar in Discord. Status cards show the map and who is playing. Members can link their Steam account, so their Discord roles and in-game groups follow each other. Staff can ban, kick, warn and mute players from Discord or the dashboard. Other addons on the server, such as an inventory or an unboxing addon, can share their data with Discord too.
 
 The game server connects out to Heimdall. You do not open a port, and Heimdall never needs your RCON password.
 
@@ -15,11 +15,13 @@ The game server connects out to Heimdall. You do not open a port, and Heimdall n
 | Page | What is on it |
 | --- | --- |
 | <DashboardLink to="gmod/servers">**Servers**</DashboardLink> | Your Garry's Mod servers, and adding one |
+| <DashboardLink to="gmod/punishments">**Punishments**</DashboardLink> | Bans, kicks, warnings and mutes |
 | <DashboardLink to="gmod/chat">**Chat Channels**</DashboardLink> | Discord channels that share their chat with the game |
 | <DashboardLink to="gmod/status">**Status & Alerts**</DashboardLink> | Status cards, and messages when a server goes offline |
 | <DashboardLink to="gmod/accounts">**Linked Accounts**</DashboardLink> | Members who have linked their Steam account |
 | <DashboardLink to="gmod/roles">**Role Sync**</DashboardLink> | Discord roles and in-game groups that go together |
 | <DashboardLink to="gmod/events">**Events & Data**</DashboardLink> | What the addons on your servers share with Discord |
+| <DashboardLink to="gmod/console">**Console**</DashboardLink> | Running commands in a server's console |
 
 ## Connecting a server
 
@@ -105,6 +107,86 @@ A few things to know:
 If a role here gives an admin group, anyone who can give out that role in Discord can make people admins on the game server. With **Both ways** on all servers, anyone who can make an admin on one server makes them an admin on every server.
 </Warning>
 
+## Bans, kicks, warnings and mutes
+
+Punish a player on <DashboardLink to="gmod/punishments">**Garry's Mod \> Punishments**</DashboardLink>, or in Discord with `/gmod ban`, `/gmod kick`, `/gmod warn` and `/gmod mute`. `/gmod unban` and `/gmod unmute` lift one early. This works without an admin mod.
+
+- **The player** can be someone who is playing now, a Steam ID, or a member who linked their Steam account. They can be banned while they are offline.
+- **The length** is written like `30m`, `2h`, `7d` or `1d12h`. Leave it empty for permanent.
+- **A mute** is for text chat, voice chat, or both.
+- **A warning** is shown to the player once, right away or when they next join. The **Punishments** page says when they have not seen it yet.
+- **A kick** only works on someone who is playing.
+
+Each one is also a [case](/moderation/cases), with who gave it and why. The game server keeps its own copy of the bans and mutes, so they also count while Heimdall cannot be reached.
+
+### More than one server
+
+Bans, mutes and warnings count on every server that shares its bans. All servers do at first. To keep one apart, edit it on the **Servers** page and turn off **Share bans**. Then only what is given for that server counts there. You can also choose a single server each time you punish someone.
+
+### One ban list with ULX or FAdmin
+
+ULX and FAdmin have a ban list of their own. Until you change it, that list and Heimdall's are separate, and a player on either one cannot join.
+
+To make them one list, press **Compare** on the server on <DashboardLink to="gmod/servers">**Garry's Mod \> Servers**</DashboardLink>. It shows how many bans would be copied each way. Nothing changes until you confirm. From then on, a ban or an unban in one is made in the other too, and bans given in game become cases.
+
+- Where a ban ends at different times, Heimdall's time is used.
+- Only an unban lifts a ban. If one goes missing from the admin mod, for example because its database was lost, it is put back.
+- **Stop** leaves both lists as they are at that moment.
+
+<Warning>
+On a server that shares its bans, whoever can ban in ULX or FAdmin then bans on every server that shares them.
+</Warning>
+
+### Appeals
+
+The ban message can tell the player where to appeal. For that, turn on [appeals](/moderation/appeals). Then edit a form on <DashboardLink to="appeals/forms">**Appeals \> Forms**</DashboardLink> and choose **Garry's Mod ban** under **Auto-Select for Punishment Types**.
+
+The game does not let players copy that message or click on it, so the address is short and ends with a code for that one ban. Accepting the appeal unbans the player, if the reviewer also has `gmod.revoke_punishments`.
+
+### Second accounts
+
+With Steam's family sharing, someone can play on a copy of the game that belongs to another account. When that other account is banned, the admins who are playing are told, and it is noted on the ban's case. It can be the banned player's second account, but also a brother or sister, so nobody is kicked for it at first. To kick them, edit the server and turn on **Kick second accounts of banned players**.
+
+This only finds accounts that share the game. Someone who buys the game again on a new account is not found.
+
+## Only linked members can join
+
+Edit a server on <DashboardLink to="gmod/servers">**Garry's Mod \> Servers**</DashboardLink> and turn on **Only linked members can join**. Players then need a Steam account linked to a member of your Discord server. You can also ask for a role. Players who are already in the game can stay.
+
+Someone who is not linked sees a code when they are turned away:
+
+1. They join your Discord server and run `/gmod link` with that code, within 10 minutes.
+2. They connect to the game server again, within a day.
+3. The link is finished once they are in the game and Steam has confirmed who they are. If they connect from another internet connection than before, they are asked to type `!link` to finish it.
+
+Fill in **Discord invite** to show an invite in that message. Players have to type it over, so a short one works best.
+
+Everyone can join until the server has read who is linked, which usually takes less than a minute. After that, the server keeps its own list. Members who are linked can still join while Heimdall cannot be reached, but new players cannot get a code during that time.
+
+<Tip>
+Locked yourself out? Run `heimdall whitelist off` in the server's console to let everyone join, whatever the dashboard says. `heimdall whitelist on` undoes it.
+</Tip>
+
+If you remove a server from the dashboard while it is offline, it does not hear about it and keeps checking who joins. Run `heimdall whitelist off` on it.
+
+## Console commands
+
+Staff can run commands in a server's console from <DashboardLink to="gmod/console">**Garry's Mod \> Console**</DashboardLink>. This is off until you run this in the server's own console:
+
+```text
+heimdall console on
+```
+
+It cannot be turned on from the dashboard. `heimdall console off` turns it off again.
+
+- The page says whether a command was sent. It does not show what the server answered.
+- Every command is listed with who sent it, for 90 days. Leave passwords out of them.
+- Garry's Mod does not let an addon run a few commands, such as `quit` and `exec`.
+
+<Warning>
+A command runs with the full power of the server's console. Someone with `gmod.use_console` can make themselves superadmin, so give it only to people you would give your RCON password.
+</Warning>
+
 ## Data and events from other addons
 
 An addon on your server can share two things with Discord:
@@ -177,6 +259,11 @@ After restarting the server, a member can run `/gmod data` and pick **Inventory*
 | Link a Steam account and see your own data | `gmod.use_linking` |
 | See another player's data | `gmod.view_data` |
 | Add, edit and remove servers | `gmod.manage_servers` |
+| See bans, kicks, warnings and mutes | `gmod.view_punishments` |
+| Ban, kick, warn and mute | `gmod.issue_punishments` |
+| Lift bans and mutes | `gmod.revoke_punishments` |
+| Read the cases of players | `cases.view_gmod` |
+| Run console commands and see which were sent | `gmod.use_console` |
 | Set up chat channels | `gmod.manage_chat` |
 | Post status cards and choose offline alerts | `gmod.manage_status` |
 | See linked accounts and remove links | `gmod.manage_accounts` |
@@ -188,6 +275,12 @@ After restarting the server, a member can run `/gmod data` and pick **Inventory*
 **The server does not connect.** Run `heimdall status` in its console. It says what is wrong. `heimdall reconnect` tries again right away.
 
 **`/gmod` is not in Discord.** The command appears once your Discord server has a Garry's Mod server connected.
+
+**A punishment does nothing, or a setting is missing.** Bans, joining rules and console commands need version 0.2.0 of the addon or newer. The **Servers** page says when a server has an older one.
+
+**The ban message has no address for appeals.** Appeals have to be on, and one of your forms has to be for **Garry's Mod ban**.
+
+**A linked member cannot join.** If you ask for a role, they need that role in Discord. If the role was deleted, choose another one in the server's settings.
 
 **Role sync does nothing for someone.** Check that they linked their Steam account, and that the bot's role is above the role in the mapping. A mapping of a group that your admin mod does not have cannot work either.
 
